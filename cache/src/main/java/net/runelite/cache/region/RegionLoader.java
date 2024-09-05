@@ -36,7 +36,6 @@ import net.runelite.cache.definitions.loaders.LocationsLoader;
 import net.runelite.cache.definitions.loaders.MapLoader;
 import com.displee.cache.index.archive.Archive;
 import com.displee.cache.index.Index;
-import net.runelite.cache.fs.Storage;
 import com.displee.cache.CacheLibrary;
 import net.runelite.cache.util.KeyProvider;
 
@@ -85,9 +84,8 @@ public class RegionLoader
 		int x = i >> 8;
 		int y = i & 0xFF;
 
-		Storage storage = store.getStorage();
-		Archive map = index.findArchiveByName("m" + x + "_" + y);
-		Archive land = index.findArchiveByName("l" + x + "_" + y);
+		Archive map = index.archive("m" + x + "_" + y);
+		Archive land = index.archive("l" + x + "_" + y);
 
 		assert (map == null) == (land == null);
 
@@ -96,7 +94,7 @@ public class RegionLoader
 			return null;
 		}
 
-		byte[] data = map.decompress(storage.loadArchive(map));
+		byte[] data = map.file(0).getData();
 
 		MapDefinition mapDef = new MapLoader().load(x, y, data);
 
@@ -106,7 +104,7 @@ public class RegionLoader
 		int[] keys = keyProvider.getKey(i);
 		if (keys != null)
 		{
-			data = land.decompress(storage.loadArchive(land), keys);
+			data = index.archive("l" + x + "_" + y, false).file(0).getData();
 			LocationsDefinition locDef = new LocationsLoader().load(x, y, data);
 			region.loadLocations(locDef);
 		}

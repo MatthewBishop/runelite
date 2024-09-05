@@ -26,14 +26,14 @@ package net.runelite.cache;
 
 import java.io.IOException;
 import java.io.PrintWriter;
+import java.util.Arrays;
+
 import net.runelite.cache.definitions.InterfaceDefinition;
 import net.runelite.cache.definitions.exporters.InterfaceExporter;
 import net.runelite.cache.definitions.loaders.InterfaceLoader;
 import com.displee.cache.index.archive.Archive;
-import net.runelite.cache.fs.ArchiveFiles;
 import com.displee.cache.index.archive.file.File;
 import com.displee.cache.index.Index;
-import net.runelite.cache.fs.Storage;
 import com.displee.cache.CacheLibrary;
 import net.runelite.cache.util.Namer;
 
@@ -52,25 +52,22 @@ public class InterfaceManager
 	{
 		InterfaceLoader loader = new InterfaceLoader();
 
-		Storage storage = store.getStorage();
 		Index index = store.index(IndexType.INTERFACES);
 
-		int max = index.getArchives().stream().mapToInt(a -> a.getArchiveId()).max().getAsInt();
+		int max = Arrays.stream(index.archives()).mapToInt(a -> a.getId()).max().getAsInt();
 		interfaces = new InterfaceDefinition[max + 1][];
 
-		for (Archive archive : index.getArchives())
+		for (Archive archive : index.archives())
 		{
-			int archiveId = archive.getArchiveId();
-			byte[] archiveData = storage.loadArchive(archive);
-			ArchiveFiles files = archive.getFiles(archiveData);
+			int archiveId = archive.getId();
 
 			InterfaceDefinition[] ifaces = interfaces[archiveId];
 			if (ifaces == null)
 			{
-				ifaces = interfaces[archiveId] = new InterfaceDefinition[archive.getFileData().length];
+				ifaces = interfaces[archiveId] = new InterfaceDefinition[archive.last().getId()+1];
 			}
 
-			for (File file : files.files())
+			for (File file : archive.files())
 			{
 				int fileId = file.getId();
 

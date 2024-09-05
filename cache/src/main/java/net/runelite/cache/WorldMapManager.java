@@ -30,9 +30,7 @@ import net.runelite.cache.definitions.WorldMapElementDefinition;
 import net.runelite.cache.definitions.loaders.ScriptLoader;
 import net.runelite.cache.definitions.loaders.WorldMapCompositeLoader;
 import com.displee.cache.index.archive.Archive;
-import net.runelite.cache.fs.ArchiveFiles;
 import com.displee.cache.index.archive.file.File;
-import net.runelite.cache.fs.Storage;
 import com.displee.cache.CacheLibrary;
 import com.displee.cache.index.Index;
 import net.runelite.cache.region.Position;
@@ -58,13 +56,11 @@ public class WorldMapManager
 
 	public void load() throws IOException
 	{
-		Storage storage = store.getStorage();
 		Index index = store.index(IndexType.WORLDMAP);
-		Archive compositeMapArchive = index.findArchiveByName("compositemap");
+		Archive compositeMapArchive = index.archive("compositemap");
 		WorldMapCompositeLoader worldMapCompositeLoader = new WorldMapCompositeLoader();
 
-		ArchiveFiles compositeMapFiles = compositeMapArchive.getFiles(storage.loadArchive(compositeMapArchive));
-		for (File compositeFile : compositeMapFiles.files())
+		for (File compositeFile : compositeMapArchive.files())
 		{
 			WorldMapCompositeDefinition composite = worldMapCompositeLoader.load(compositeFile.getData());
 			worldMapCompositeDefinitions.add(composite);
@@ -79,8 +75,7 @@ public class WorldMapManager
 		final int intermapLinkScriptId = 1705;
 		Index scriptIndex = store.index(IndexType.CLIENTSCRIPT);
 		Archive intermapLinkScript = scriptIndex.archive(intermapLinkScriptId);
-		byte[] data = storage.loadArchive(intermapLinkScript);
-		File file = intermapLinkScript.getFiles(data).findFile(0);
+		File file = intermapLinkScript.file(0);
 
 		ScriptLoader scriptLoader = new ScriptLoader();
 		ScriptDefinition scriptDefinition = scriptLoader.load(intermapLinkScriptId, file.getData());

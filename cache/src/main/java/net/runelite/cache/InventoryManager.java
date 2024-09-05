@@ -31,10 +31,8 @@ import java.util.List;
 import net.runelite.cache.definitions.InventoryDefinition;
 import net.runelite.cache.definitions.loaders.InventoryLoader;
 import com.displee.cache.index.archive.Archive;
-import net.runelite.cache.fs.ArchiveFiles;
 import com.displee.cache.index.archive.file.File;
 import com.displee.cache.index.Index;
-import net.runelite.cache.fs.Storage;
 import com.displee.cache.CacheLibrary;
 
 public class InventoryManager
@@ -51,14 +49,10 @@ public class InventoryManager
 	{
 		InventoryLoader loader = new InventoryLoader();
 
-		Storage storage = store.getStorage();
 		Index index = store.index(IndexType.CONFIGS);
 		Archive archive = index.archive(ConfigType.INV.getId());
 
-		byte[] archiveData = storage.loadArchive(archive);
-		ArchiveFiles files = archive.getFiles(archiveData);
-
-		for (File file : files.files())
+		for (File file : archive.files())
 		{
 			InventoryDefinition inv = loader.load(file.getId(), file.getData());
 			inventories.add(inv);

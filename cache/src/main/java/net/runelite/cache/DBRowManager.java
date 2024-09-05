@@ -32,10 +32,8 @@ import java.util.Map;
 import net.runelite.cache.definitions.DBRowDefinition;
 import net.runelite.cache.definitions.loaders.DBRowLoader;
 import com.displee.cache.index.archive.Archive;
-import net.runelite.cache.fs.ArchiveFiles;
 import com.displee.cache.index.archive.file.File;
 import com.displee.cache.index.Index;
-import net.runelite.cache.fs.Storage;
 import com.displee.cache.CacheLibrary;
 
 public class DBRowManager
@@ -52,7 +50,6 @@ public class DBRowManager
 	{
 		DBRowLoader loader = new DBRowLoader();
 
-		Storage storage = store.getStorage();
 		Index index = store.index(IndexType.CONFIGS);
 		Archive archive = index.archive(ConfigType.DBROW.getId());
 
@@ -62,10 +59,7 @@ public class DBRowManager
 			return;
 		}
 
-		byte[] archiveData = storage.loadArchive(archive);
-		ArchiveFiles files = archive.getFiles(archiveData);
-
-		for (File f : files.files())
+		for (File f : archive.files())
 		{
 			DBRowDefinition row = loader.load(f.getId(), f.getData());
 			rows.put(f.getId(), row);

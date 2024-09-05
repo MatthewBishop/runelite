@@ -39,7 +39,6 @@ import net.runelite.cache.definitions.loaders.SpriteLoader;
 import net.runelite.cache.definitions.providers.SpriteProvider;
 import com.displee.cache.index.archive.Archive;
 import com.displee.cache.index.Index;
-import net.runelite.cache.fs.Storage;
 import com.displee.cache.CacheLibrary;
 import net.runelite.cache.util.Djb2;
 
@@ -56,20 +55,19 @@ public class SpriteManager implements SpriteProvider
 
 	public void load() throws IOException
 	{
-		Storage storage = store.getStorage();
 		Index index = store.index(IndexType.SPRITES);
 
-		for (Archive a : index.getArchives())
+		for (Archive a : index.archives())
 		{
-			byte[] contents = a.decompress(storage.loadArchive(a));
+			byte[] contents = a.file(0).getData();
 
 			SpriteLoader loader = new SpriteLoader();
-			SpriteDefinition[] defs = loader.load(a.getArchiveId(), contents);
+			SpriteDefinition[] defs = loader.load(a.getId(), contents);
 
 			for (SpriteDefinition sprite : defs)
 			{
 				sprites.put(sprite.getId(), sprite);
-				spriteIdsByArchiveNameHash.put(a.getNameHash(), sprite.getId());
+				spriteIdsByArchiveNameHash.put(a.getHashName(), sprite.getId());
 			}
 		}
 	}

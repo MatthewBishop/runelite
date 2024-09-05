@@ -32,10 +32,8 @@ import java.util.Map;
 import net.runelite.cache.definitions.DBTableIndex;
 import net.runelite.cache.definitions.loaders.DBTableIndexLoader;
 import com.displee.cache.index.archive.Archive;
-import net.runelite.cache.fs.ArchiveFiles;
 import com.displee.cache.index.archive.file.File;
 import com.displee.cache.index.Index;
-import net.runelite.cache.fs.Storage;
 import com.displee.cache.CacheLibrary;
 
 public class DBTableIndexManager
@@ -52,23 +50,19 @@ public class DBTableIndexManager
 	{
 		DBTableIndexLoader loader = new DBTableIndexLoader();
 
-		Storage storage = store.getStorage();
 		Index index = store.index(IndexType.DBTABLEINDEX);
 		if (index == null)
 		{
 			return;
 		}
 
-		for (Archive archive : index.getArchives())
+		for (Archive archive : index.archives())
 		{
-			byte[] archiveData = storage.loadArchive(archive);
-			ArchiveFiles files = archive.getFiles(archiveData);
-
-			for (File f : files.files())
+			for (File f : archive.files())
 			{
 				// file 0 = master index, all others are fileId - 1 = columnId
-				DBTableIndex row = loader.load(archive.getArchiveId(), f.getId() - 1, f.getData());
-				indexes.put(archive.getArchiveId() << 16 | f.getId(), row);
+				DBTableIndex row = loader.load(archive.getId(), f.getId() - 1, f.getData());
+				indexes.put(archive.getId() << 16 | f.getId(), row);
 			}
 		}
 	}

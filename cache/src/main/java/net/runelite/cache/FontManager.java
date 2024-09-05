@@ -29,7 +29,6 @@ import net.runelite.cache.definitions.loaders.FontLoader;
 import com.displee.cache.index.archive.Archive;
 import com.displee.cache.index.archive.file.File;
 import com.displee.cache.index.Index;
-import net.runelite.cache.fs.Storage;
 import com.displee.cache.CacheLibrary;
 import net.runelite.cache.util.Djb2;
 import java.io.IOException;
@@ -48,17 +47,15 @@ public class FontManager
 
 	public void load() throws IOException
 	{
-		Storage storage = store.getStorage();
 		Index index = store.index(IndexType.FONTS);
 		FontLoader fontLoader = new FontLoader();
 
-		for (Archive archive : index.getArchives())
+		for (Archive archive : index.archives())
 		{
-			byte[] data = storage.loadArchive(archive);
-			File file = archive.getFiles(data).files().get(0);
+			File file = archive.file(0);
 			FontDefinition fontDefinition = fontLoader.load(file.getData());
 
-			fonts.put(archive.getNameHash(), fontDefinition);
+			fonts.put(archive.getHashName(), fontDefinition);
 		}
 	}
 

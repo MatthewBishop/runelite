@@ -50,10 +50,8 @@ import net.runelite.cache.definitions.loaders.OverlayLoader;
 import net.runelite.cache.definitions.loaders.SpriteLoader;
 import net.runelite.cache.definitions.loaders.UnderlayLoader;
 import com.displee.cache.index.archive.Archive;
-import net.runelite.cache.fs.ArchiveFiles;
 import com.displee.cache.index.archive.file.File;
 import com.displee.cache.index.Index;
-import net.runelite.cache.fs.Storage;
 import com.displee.cache.CacheLibrary;
 import net.runelite.cache.item.RSTextureProvider;
 import net.runelite.cache.models.JagexColor;
@@ -187,23 +185,22 @@ public class MapImageDumper
 		java.io.File outDir = new java.io.File(outputDirectory);
 		outDir.mkdirs();
 
-		try (CacheLibrary store = new CacheLibrary(base))
+		CacheLibrary store = new CacheLibrary(base.toString(), false, null);
+
+		MapImageDumper dumper = new MapImageDumper(store, xteaKeyManager);
+		dumper.load();
+
+		for (int i = 0; i < Region.Z; ++i)
 		{
-			store.load();
+			BufferedImage image = dumper.drawMap(i);
 
-			MapImageDumper dumper = new MapImageDumper(store, xteaKeyManager);
-			dumper.load();
+			java.io.File imageFile = new java.io.File(outDir, "img-" + i + ".png");
 
-			for (int i = 0; i < Region.Z; ++i)
-			{
-				BufferedImage image = dumper.drawMap(i);
-
-				java.io.File imageFile = new java.io.File(outDir, "img-" + i + ".png");
-
-				ImageIO.write(image, "png", imageFile);
-				log.info("Wrote image {}", imageFile);
-			}
+			ImageIO.write(image, "png", imageFile);
+			log.info("Wrote image {}", imageFile);
 		}
+
+		store.close();
 	}
 
 	protected double random()
@@ -1777,14 +1774,10 @@ public class MapImageDumper
 
 	private void loadUnderlays(CacheLibrary store) throws IOException
 	{
-		Storage storage = store.getStorage();
 		Index index = store.index(IndexType.CONFIGS);
 		Archive archive = index.archive(ConfigType.UNDERLAY.getId());
 
-		byte[] archiveData = storage.loadArchive(archive);
-		ArchiveFiles files = archive.getFiles(archiveData);
-
-		for (File file : files.files())
+		for (File file : archive.files())
 		{
 			UnderlayLoader loader = new UnderlayLoader();
 			UnderlayDefinition underlay = loader.load(file.getId(), file.getData());
@@ -1800,14 +1793,10 @@ public class MapImageDumper
 
 	private void loadOverlays(CacheLibrary store) throws IOException
 	{
-		Storage storage = store.getStorage();
 		Index index = store.index(IndexType.CONFIGS);
 		Archive archive = index.archive(ConfigType.OVERLAY.getId());
 
-		byte[] archiveData = storage.loadArchive(archive);
-		ArchiveFiles files = archive.getFiles(archiveData);
-
-		for (File file : files.files())
+		for (File file : archive.files())
 		{
 			OverlayLoader loader = new OverlayLoader();
 			OverlayDefinition overlay = loader.load(file.getId(), file.getData());
@@ -1823,13 +1812,12 @@ public class MapImageDumper
 
 	private void loadSprites() throws IOException
 	{
-		Storage storage = store.getStorage();
 		Index index = store.index(IndexType.SPRITES);
-		Archive a = index.findArchiveByName("mapscene");
-		byte[] contents = a.decompress(storage.loadArchive(a));
+		Archive a = index.archive("mapscene");
+		byte[] contents = a.file(0).getData();
 
 		SpriteLoader loader = new SpriteLoader();
-		mapDecorations = loader.load(a.getArchiveId(), contents);
+		mapDecorations = loader.load(a.getId(), contents);
 	}
 
 	private void blitMapDecoration(BufferedImage dst, int x, int y, ObjectDefinition object)

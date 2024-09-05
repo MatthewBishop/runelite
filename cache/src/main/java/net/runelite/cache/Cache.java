@@ -123,8 +123,7 @@ public class Cache
 
 	private static CacheLibrary loadStore(String cache) throws IOException
 	{
-		CacheLibrary store = new CacheLibrary(new File(cache));
-		store.load();
+		CacheLibrary store = new CacheLibrary(cache, false, null);
 		return store;
 	}
 
