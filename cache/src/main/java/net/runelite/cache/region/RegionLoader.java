@@ -104,7 +104,7 @@ public class RegionLoader
 		int[] keys = keyProvider.getKey(i);
 		if (keys != null)
 		{
-			data = index.archive("l" + x + "_" + y, false).file(0).getData();
+			data = index.archive("l" + x + "_" + y, keys, false).file(0).getData();
 			LocationsDefinition locDef = new LocationsLoader().load(x, y, data);
 			region.loadLocations(locDef);
 		}

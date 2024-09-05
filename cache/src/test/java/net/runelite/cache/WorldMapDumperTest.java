@@ -33,10 +33,8 @@ import java.nio.charset.Charset;
 import net.runelite.cache.definitions.WorldMapDefinition;
 import net.runelite.cache.definitions.loaders.WorldMapLoader;
 import com.displee.cache.index.archive.Archive;
-import net.runelite.cache.fs.ArchiveFiles;
 import com.displee.cache.index.archive.file.File;
 import com.displee.cache.index.Index;
-import net.runelite.cache.fs.Storage;
 import com.displee.cache.CacheLibrary;
 import org.junit.Ignore;
 import org.junit.Rule;
@@ -58,32 +56,26 @@ public class WorldMapDumperTest
 	@Ignore
 	public void extract() throws IOException
 	{
-		java.io.File base = StoreLocation.LOCATION,
-			outDir = folder.newFolder();
+		java.io.File outDir = folder.newFolder();
 
 		int count = 0;
 
-		try (CacheLibrary store = new CacheLibrary(base))
+		CacheLibrary store = new CacheLibrary(StoreLocation.LOCATION, false, null);
+
+		Index index = store.index(IndexType.WORLDMAP);
+		Archive archive = index.archive("details");
+
+		for (File file : archive.files())
 		{
-			store.load();
+			WorldMapLoader loader = new WorldMapLoader();
+			WorldMapDefinition def = loader.load(file.getData(), file.getId());
 
-			Storage storage = store.getStorage();
-			Index index = store.index(IndexType.WORLDMAP);
-			Archive archive = index.findArchiveByName("details");
-
-			byte[] archiveData = storage.loadArchive(archive);
-			ArchiveFiles files = archive.getFiles(archiveData);
-
-			for (File file : files.files())
-			{
-				WorldMapLoader loader = new WorldMapLoader();
-				WorldMapDefinition def = loader.load(file.getData(), file.getId());
-
-				Files.asCharSink(new java.io.File(outDir, file.getId() + ".json"), Charset.defaultCharset()).write(gson.toJson(def));
-				++count;
-			}
+			Files.asCharSink(new java.io.File(outDir, file.getId() + ".json"), Charset.defaultCharset()).write(gson.toJson(def));
+			++count;
 		}
 
 		logger.info("Dumped {} world map data to {}", count, outDir);
+
+		store.close();
 	}
 }

@@ -34,7 +34,6 @@ import net.runelite.cache.definitions.TrackDefinition;
 import net.runelite.cache.definitions.loaders.TrackLoader;
 import com.displee.cache.index.archive.Archive;
 import com.displee.cache.index.Index;
-import net.runelite.cache.fs.Storage;
 import com.displee.cache.CacheLibrary;
 import net.runelite.cache.util.Djb2Manager;
 import org.junit.Ignore;
@@ -62,35 +61,33 @@ public class TrackDumperTest
 
 		djb2.load();
 
-		try (CacheLibrary store = new CacheLibrary(StoreLocation.LOCATION))
+		CacheLibrary store = new CacheLibrary(StoreLocation.LOCATION, false, null);
+
+		Index index = store.index(IndexType.MUSIC_TRACKS);
+		Index index2 = store.index(IndexType.MUSIC_JINGLES);
+
+		for (Archive archive : index.archives())
 		{
-			store.load();
+			dumpTrackArchive(dumpDir1, store, archive);
+			++idx1;
+		}
 
-			Storage storage = store.getStorage();
-			Index index = store.index(IndexType.MUSIC_TRACKS);
-			Index index2 = store.index(IndexType.MUSIC_JINGLES);
-
-			for (Archive archive : index.getArchives())
-			{
-				dumpTrackArchive(dumpDir1, storage, archive);
-				++idx1;
-			}
-
-			for (Archive archive : index2.getArchives())
-			{
-				dumpTrackArchive(dumpDir2, storage, archive);
-				++idx2;
-			}
+		for (Archive archive : index2.archives())
+		{
+			dumpTrackArchive(dumpDir2, store, archive);
+			++idx2;
 		}
 
 		logger.info("Dumped {} sound tracks ({} idx1, {} idx2) to {} and {}", idx1 + idx2, idx1, idx2, dumpDir1, dumpDir2);
+
+		store.close();
 	}
 
-	private void dumpTrackArchive(File dumpDir, Storage storage, Archive archive) throws IOException
+	private void dumpTrackArchive(File dumpDir, CacheLibrary storage, Archive archive) throws IOException
 	{
-		byte[] contents = archive.decompress(storage.loadArchive(archive));
+		byte[] contents = archive.file(0).getData();
 
-		if (contents == null)
+		if (archive == null)
 		{
 			return;
 		}
@@ -99,17 +96,17 @@ public class TrackDumperTest
 		TrackDefinition def = loader.load(contents);
 
 		String name;
-		if (archive.getNameHash() != 0)
+		if (archive.getHashName() != 0)
 		{
-			name = djb2.getName(archive.getNameHash());
+			name = djb2.getName(archive.getHashName());
 			if (name == null)
 			{
-				name = "name-" + archive.getNameHash();
+				name = "name-" + archive.getHashName();
 			}
 		}
 		else
 		{
-			name = "archive-" + archive.getArchiveId();
+			name = "archive-" + archive.getId();
 		}
 
 		File dest = new File(dumpDir, name + ".midi");

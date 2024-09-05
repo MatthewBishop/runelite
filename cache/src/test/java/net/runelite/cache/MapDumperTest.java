@@ -38,7 +38,6 @@ import net.runelite.cache.definitions.loaders.LocationsLoader;
 import net.runelite.cache.definitions.loaders.MapLoader;
 import com.displee.cache.index.archive.Archive;
 import com.displee.cache.index.Index;
-import net.runelite.cache.fs.Storage;
 import com.displee.cache.CacheLibrary;
 import net.runelite.cache.util.XteaKeyManager;
 import org.junit.Ignore;
@@ -62,72 +61,22 @@ public class MapDumperTest
 	@Ignore
 	public void dumpRaw() throws IOException
 	{
-		File base = StoreLocation.LOCATION,
-			outDir = folder.newFolder();
+		File outDir = folder.newFolder();
 		XteaKeyManager keyManager = new XteaKeyManager();
 
-		try (CacheLibrary store = new CacheLibrary(base))
-		{
-			store.load();
+		CacheLibrary store = new CacheLibrary(StoreLocation.LOCATION, false, null);
 
-			Storage storage = store.getStorage();
-			Index index = store.index(IndexType.MAPS);
-
-			for (int i = 0; i < MAX_REGIONS; i++)
-			{
-				int[] keys = keyManager.getKey(i);
-
-				int x = i >> 8;
-				int y = i & 0xFF;
-
-				Archive map = index.findArchiveByName("m" + x + "_" + y);
-				Archive land = index.findArchiveByName("l" + x + "_" + y);
-
-				assert (map == null) == (land == null);
-
-				if (map == null || land == null)
-				{
-					continue;
-				}
-
-				byte[] data = map.decompress(storage.loadArchive(map));
-
-				Files.write(data, new File(outDir, "m" + x + "_" + y + ".dat"));
-
-				if (keys != null)
-				{
-					try
-					{
-						data = land.decompress(storage.loadArchive(land), keys);
-					}
-					catch (IOException ex)
-					{
-						logger.info("Unable to decompress and load land " + x + "," + y + " (bad keys?)", ex);
-						continue;
-					}
-
-					logger.info("Decrypted region {} coords {},{}", i, x, y);
-
-					Files.write(data, new File(outDir, "l" + x + "_" + y + ".dat"));
-				}
-			}
-		}
-	}
-
-	private Map<MapDefinition, LocationsDefinition> loadRegions(CacheLibrary store) throws IOException
-	{
-		Map<MapDefinition, LocationsDefinition> mapMap = new HashMap<>();
-		Storage storage = store.getStorage();
 		Index index = store.index(IndexType.MAPS);
-		XteaKeyManager keyManager = new XteaKeyManager();
 
-		for (int i = 0; i < MAX_REGIONS; ++i)
+		for (int i = 0; i < MAX_REGIONS; i++)
 		{
+			int[] keys = keyManager.getKey(i);
+
 			int x = i >> 8;
 			int y = i & 0xFF;
 
-			Archive map = index.findArchiveByName("m" + x + "_" + y);
-			Archive land = index.findArchiveByName("l" + x + "_" + y);
+			Archive map = index.archive("m" + x + "_" + y);
+			Archive land = index.archive("l" + x + "_" + y);
 
 			assert (map == null) == (land == null);
 
@@ -136,22 +85,56 @@ public class MapDumperTest
 				continue;
 			}
 
-			byte[] data = map.decompress(storage.loadArchive(map));
+			byte[] data = map.file(0).getData();;
+
+			Files.write(data, new File(outDir, "m" + x + "_" + y + ".dat"));
+
+			if (keys != null)
+			{
+				data = index.archive("l" + x + "_" + y, keys, false).file(0).getData();
+				if(data == null) {
+
+					logger.info("Unable to decompress and load land " + x + "," + y + " (bad keys?)");
+					continue;
+				}
+				logger.info("Decrypted region {} coords {},{}", i, x, y);
+
+				Files.write(data, new File(outDir, "l" + x + "_" + y + ".dat"));
+			}
+		}
+	}
+
+	private Map<MapDefinition, LocationsDefinition> loadRegions(CacheLibrary store) throws IOException
+	{
+		Map<MapDefinition, LocationsDefinition> mapMap = new HashMap<>();
+		Index index = store.index(IndexType.MAPS);
+		XteaKeyManager keyManager = new XteaKeyManager();
+
+		for (int i = 0; i < MAX_REGIONS; ++i)
+		{
+			int x = i >> 8;
+			int y = i & 0xFF;
+
+			Archive map = index.archive("m" + x + "_" + y);
+			Archive land = index.archive("l" + x + "_" + y);
+
+			assert (map == null) == (land == null);
+
+			if (map == null || land == null)
+			{
+				continue;
+			}
+
+			byte[] data = map.file(0).getData();;
 			MapDefinition mapDef = new MapLoader().load(x, y, data);
 			LocationsDefinition locDef = null;
 
 			int[] keys = keyManager.getKey(i);
 			if (keys != null)
 			{
-				try
-				{
-					data = land.decompress(storage.loadArchive(land), keys);
-				}
-				catch (IOException ex)
-				{
+				data = index.archive("l" + x + "_" + y, keys, false).file(0).getData();
+				if(data == null)
 					continue;
-				}
-
 				locDef = new LocationsLoader().load(x, y, data);
 			}
 
@@ -165,27 +148,23 @@ public class MapDumperTest
 	@Ignore
 	public void dumpJson() throws IOException
 	{
-		File base = StoreLocation.LOCATION,
-			outDir = folder.newFolder();
+		File outDir = folder.newFolder();
 
-		try (CacheLibrary store = new CacheLibrary(base))
+		CacheLibrary store = new CacheLibrary(StoreLocation.LOCATION, false, null);
+
+		Map<MapDefinition, LocationsDefinition> regions = loadRegions(store);
+
+		for (Entry<MapDefinition, LocationsDefinition> entry : regions.entrySet())
 		{
-			store.load();
+			MapDefinition key = entry.getKey();
+			LocationsDefinition value = entry.getValue();
 
-			Map<MapDefinition, LocationsDefinition> regions = loadRegions(store);
-
-			for (Entry<MapDefinition, LocationsDefinition> entry : regions.entrySet())
+			int x = key.getRegionX();
+			int y = key.getRegionY();
+			Files.write(gson.toJson(key).getBytes(), new File(outDir, "m" + x + "_" + y + ".json"));
+			if (value != null)
 			{
-				MapDefinition key = entry.getKey();
-				LocationsDefinition value = entry.getValue();
-
-				int x = key.getRegionX();
-				int y = key.getRegionY();
-				Files.write(gson.toJson(key).getBytes(), new File(outDir, "m" + x + "_" + y + ".json"));
-				if (value != null)
-				{
-					Files.write(gson.toJson(value).getBytes(), new File(outDir, "l" + x + "_" + y + ".json"));
-				}
+				Files.write(gson.toJson(value).getBytes(), new File(outDir, "l" + x + "_" + y + ".json"));
 			}
 		}
 
