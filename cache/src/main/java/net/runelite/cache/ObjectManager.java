@@ -38,15 +38,15 @@ import net.runelite.cache.fs.ArchiveFiles;
 import net.runelite.cache.fs.FSFile;
 import net.runelite.cache.fs.Index;
 import net.runelite.cache.fs.Storage;
-import net.runelite.cache.fs.Store;
+import com.displee.cache.CacheLibrary;
 import net.runelite.cache.util.IDClass;
 
 public class ObjectManager
 {
-	private final Store store;
+	private final CacheLibrary store;
 	private final Map<Integer, ObjectDefinition> objects = new HashMap<>();
 
-	public ObjectManager(Store store)
+	public ObjectManager(CacheLibrary store)
 	{
 		this.store = store;
 	}
@@ -56,7 +56,7 @@ public class ObjectManager
 		ObjectLoader loader = new ObjectLoader();
 
 		Storage storage = store.getStorage();
-		Index index = store.getIndex(IndexType.CONFIGS);
+		Index index = store.index(IndexType.CONFIGS);
 		Archive archive = index.getArchive(ConfigType.OBJECT.getId());
 
 		loader.configureForRevision(archive.getRevision());

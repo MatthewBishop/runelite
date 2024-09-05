@@ -35,14 +35,14 @@ import net.runelite.cache.fs.ArchiveFiles;
 import net.runelite.cache.fs.FSFile;
 import net.runelite.cache.fs.Index;
 import net.runelite.cache.fs.Storage;
-import net.runelite.cache.fs.Store;
+import com.displee.cache.CacheLibrary;
 
 public class InventoryManager
 {
-	private final Store store;
+	private final CacheLibrary store;
 	private final List<InventoryDefinition> inventories = new ArrayList<>();
 
-	public InventoryManager(Store store)
+	public InventoryManager(CacheLibrary store)
 	{
 		this.store = store;
 	}
@@ -52,7 +52,7 @@ public class InventoryManager
 		InventoryLoader loader = new InventoryLoader();
 
 		Storage storage = store.getStorage();
-		Index index = store.getIndex(IndexType.CONFIGS);
+		Index index = store.index(IndexType.CONFIGS);
 		Archive archive = index.getArchive(ConfigType.INV.getId());
 
 		byte[] archiveData = storage.loadArchive(archive);

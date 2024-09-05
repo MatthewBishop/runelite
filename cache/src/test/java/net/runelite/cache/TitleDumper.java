@@ -30,7 +30,7 @@ import java.nio.file.Files;
 import net.runelite.cache.fs.Archive;
 import net.runelite.cache.fs.Index;
 import net.runelite.cache.fs.Storage;
-import net.runelite.cache.fs.Store;
+import com.displee.cache.CacheLibrary;
 import org.junit.Rule;
 import org.junit.Test;
 import org.junit.rules.TemporaryFolder;
@@ -50,12 +50,12 @@ public class TitleDumper
 		File base = StoreLocation.LOCATION,
 			outFile = folder.newFile();
 
-		try (Store store = new Store(base))
+		try (CacheLibrary store = new CacheLibrary(base))
 		{
 			store.load();
 
 			Storage storage = store.getStorage();
-			Index index = store.getIndex(IndexType.BINARY);
+			Index index = store.index(IndexType.BINARY);
 			Archive archive = index.findArchiveByName("title.jpg");
 			byte[] contents = archive.decompress(storage.loadArchive(archive));
 

@@ -32,7 +32,7 @@ import net.runelite.cache.StoreLocation;
 import net.runelite.cache.TextureManager;
 import net.runelite.cache.definitions.ModelDefinition;
 import net.runelite.cache.definitions.loaders.ModelLoader;
-import net.runelite.cache.fs.Store;
+import com.displee.cache.CacheLibrary;
 import org.junit.Ignore;
 import org.junit.Test;
 
@@ -42,7 +42,7 @@ public class ObjExporterTest
 	@Ignore
 	public void testExport() throws Exception
 	{
-		try (Store store = new Store(StoreLocation.LOCATION))
+		try (CacheLibrary store = new CacheLibrary(StoreLocation.LOCATION))
 		{
 			store.load();
 

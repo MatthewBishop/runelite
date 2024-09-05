@@ -37,7 +37,7 @@ import net.runelite.cache.definitions.loaders.MapLoader;
 import net.runelite.cache.fs.Archive;
 import net.runelite.cache.fs.Index;
 import net.runelite.cache.fs.Storage;
-import net.runelite.cache.fs.Store;
+import com.displee.cache.CacheLibrary;
 import net.runelite.cache.util.KeyProvider;
 
 @Slf4j
@@ -45,7 +45,7 @@ public class RegionLoader
 {
 	private static final int MAX_REGION = 32768;
 
-	private final Store store;
+	private final CacheLibrary store;
 	private final Index index;
 	private final KeyProvider keyProvider;
 
@@ -53,10 +53,10 @@ public class RegionLoader
 	private Region lowestX = null, lowestY = null;
 	private Region highestX = null, highestY = null;
 
-	public RegionLoader(Store store, KeyProvider keyProvider)
+	public RegionLoader(CacheLibrary store, KeyProvider keyProvider)
 	{
 		this.store = store;
-		index = store.getIndex(IndexType.MAPS);
+		index = store.index(IndexType.MAPS);
 		this.keyProvider = keyProvider;
 	}
 

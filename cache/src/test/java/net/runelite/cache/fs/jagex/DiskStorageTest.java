@@ -29,7 +29,7 @@ import net.runelite.cache.StoreLocation;
 import net.runelite.cache.fs.Archive;
 import net.runelite.cache.fs.Container;
 import net.runelite.cache.fs.Index;
-import net.runelite.cache.fs.Store;
+import com.displee.cache.CacheLibrary;
 import net.runelite.cache.index.FileData;
 import org.junit.Test;
 import static org.junit.Assert.*;
@@ -48,7 +48,7 @@ public class DiskStorageTest
 		DiskStorage storage = new DiskStorage(file);
 		Archive archive;
 		Archive archive2;
-		try (Store store = new Store(storage))
+		try (CacheLibrary store = new CacheLibrary(storage))
 		{
 			Index index = store.addIndex(0);
 			archive = index.addArchive(0);
@@ -80,10 +80,10 @@ public class DiskStorageTest
 		}
 
 		storage = new DiskStorage(file);
-		try (Store store = new Store(storage))
+		try (CacheLibrary store = new CacheLibrary(storage))
 		{
 			store.load();
-			Index index = store.findIndex(0);
+			Index index = store.index(0);
 			Archive archive2_1 = index.getArchive(0);
 			Archive archive2_2 = index.getArchive(1);
 

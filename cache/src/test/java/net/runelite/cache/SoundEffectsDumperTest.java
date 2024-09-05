@@ -35,7 +35,7 @@ import net.runelite.cache.definitions.sound.SoundEffectDefinition;
 import net.runelite.cache.fs.Archive;
 import net.runelite.cache.fs.Index;
 import net.runelite.cache.fs.Storage;
-import net.runelite.cache.fs.Store;
+import com.displee.cache.CacheLibrary;
 import org.junit.Ignore;
 import org.junit.Rule;
 import org.junit.Test;
@@ -59,12 +59,12 @@ public class SoundEffectsDumperTest
 		File dumpDir = folder.newFolder();
 		int count = 0;
 
-		try (Store store = new Store(StoreLocation.LOCATION))
+		try (CacheLibrary store = new CacheLibrary(StoreLocation.LOCATION))
 		{
 			store.load();
 
 			Storage storage = store.getStorage();
-			Index index = store.getIndex(IndexType.SOUNDEFFECTS);
+			Index index = store.index(IndexType.SOUNDEFFECTS);
 
 			for (Archive archive : index.getArchives())
 			{

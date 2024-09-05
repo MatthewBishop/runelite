@@ -33,7 +33,7 @@ import net.runelite.cache.fs.Archive;
 import net.runelite.cache.fs.ArchiveFiles;
 import net.runelite.cache.fs.FSFile;
 import net.runelite.cache.fs.Storage;
-import net.runelite.cache.fs.Store;
+import com.displee.cache.CacheLibrary;
 import net.runelite.cache.fs.Index;
 import net.runelite.cache.region.Position;
 import java.io.IOException;
@@ -46,12 +46,12 @@ import java.util.Map;
 
 public class WorldMapManager
 {
-	private final Store store;
+	private final CacheLibrary store;
 	private final List<WorldMapCompositeDefinition> worldMapCompositeDefinitions = new ArrayList<>();
 	private final List<WorldMapElementDefinition> elements = new ArrayList<>();
 	private final Map<Position, Position> intermapLinks = new HashMap<>();
 
-	public WorldMapManager(Store store)
+	public WorldMapManager(CacheLibrary store)
 	{
 		this.store = store;
 	}
@@ -59,7 +59,7 @@ public class WorldMapManager
 	public void load() throws IOException
 	{
 		Storage storage = store.getStorage();
-		Index index = store.getIndex(IndexType.WORLDMAP);
+		Index index = store.index(IndexType.WORLDMAP);
 		Archive compositeMapArchive = index.findArchiveByName("compositemap");
 		WorldMapCompositeLoader worldMapCompositeLoader = new WorldMapCompositeLoader();
 
@@ -77,7 +77,7 @@ public class WorldMapManager
 
 		// Intermap links. These are stored in a client script, so we have to parse it from there.
 		final int intermapLinkScriptId = 1705;
-		Index scriptIndex = store.getIndex(IndexType.CLIENTSCRIPT);
+		Index scriptIndex = store.index(IndexType.CLIENTSCRIPT);
 		Archive intermapLinkScript = scriptIndex.getArchive(intermapLinkScriptId);
 		byte[] data = storage.loadArchive(intermapLinkScript);
 		FSFile file = intermapLinkScript.getFiles(data).findFile(0);

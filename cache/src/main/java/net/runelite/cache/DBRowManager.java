@@ -36,14 +36,14 @@ import net.runelite.cache.fs.ArchiveFiles;
 import net.runelite.cache.fs.FSFile;
 import net.runelite.cache.fs.Index;
 import net.runelite.cache.fs.Storage;
-import net.runelite.cache.fs.Store;
+import com.displee.cache.CacheLibrary;
 
 public class DBRowManager
 {
-	private final Store store;
+	private final CacheLibrary store;
 	private final Map<Integer, DBRowDefinition> rows = new HashMap<>();
 
-	public DBRowManager(Store store)
+	public DBRowManager(CacheLibrary store)
 	{
 		this.store = store;
 	}
@@ -53,7 +53,7 @@ public class DBRowManager
 		DBRowLoader loader = new DBRowLoader();
 
 		Storage storage = store.getStorage();
-		Index index = store.getIndex(IndexType.CONFIGS);
+		Index index = store.index(IndexType.CONFIGS);
 		Archive archive = index.getArchive(ConfigType.DBROW.getId());
 
 		// just in case the loader is being run on a cache that doesn't have them

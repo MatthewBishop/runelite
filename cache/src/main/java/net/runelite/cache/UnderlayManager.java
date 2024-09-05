@@ -37,14 +37,14 @@ import net.runelite.cache.fs.ArchiveFiles;
 import net.runelite.cache.fs.FSFile;
 import net.runelite.cache.fs.Index;
 import net.runelite.cache.fs.Storage;
-import net.runelite.cache.fs.Store;
+import com.displee.cache.CacheLibrary;
 
 public class UnderlayManager implements UnderlayProvider
 {
-	private final Store store;
+	private final CacheLibrary store;
 	private final Map<Integer, UnderlayDefinition> underlays = new HashMap<>();
 
-	public UnderlayManager(Store store)
+	public UnderlayManager(CacheLibrary store)
 	{
 		this.store = store;
 	}
@@ -52,7 +52,7 @@ public class UnderlayManager implements UnderlayProvider
 	public void load() throws IOException
 	{
 		Storage storage = store.getStorage();
-		Index index = store.getIndex(IndexType.CONFIGS);
+		Index index = store.index(IndexType.CONFIGS);
 		Archive archive = index.getArchive(ConfigType.UNDERLAY.getId());
 
 		byte[] archiveData = storage.loadArchive(archive);

@@ -33,7 +33,7 @@ import net.runelite.cache.fs.Archive;
 import net.runelite.cache.fs.Container;
 import net.runelite.cache.fs.Index;
 import net.runelite.cache.fs.Storage;
-import net.runelite.cache.fs.Store;
+import com.displee.cache.CacheLibrary;
 import net.runelite.cache.index.ArchiveData;
 import net.runelite.cache.index.IndexData;
 import org.slf4j.Logger;
@@ -61,7 +61,7 @@ public class DiskStorage implements Storage
 	}
 
 	@Override
-	public void init(Store store) throws IOException
+	public void init(CacheLibrary store) throws IOException
 	{
 		for (int i = 0; i < index255.getIndexCount(); ++i)
 		{
@@ -104,7 +104,7 @@ public class DiskStorage implements Storage
 	}
 
 	@Override
-	public void load(Store store) throws IOException
+	public void load(CacheLibrary store) throws IOException
 	{
 		for (Index index : store.getIndexes())
 		{
@@ -161,7 +161,7 @@ public class DiskStorage implements Storage
 	}
 
 	@Override
-	public void save(Store store) throws IOException
+	public void save(CacheLibrary store) throws IOException
 	{
 		logger.debug("Saving store");
 

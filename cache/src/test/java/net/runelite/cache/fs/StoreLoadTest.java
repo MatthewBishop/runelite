@@ -24,6 +24,7 @@
  */
 package net.runelite.cache.fs;
 
+import com.displee.cache.CacheLibrary;
 import com.google.common.io.Files;
 import java.io.File;
 import java.io.IOException;
@@ -41,7 +42,7 @@ public class StoreLoadTest
 	@Test
 	public void testLoad() throws IOException
 	{
-		try (Store store = new Store(StoreLocation.LOCATION))
+		try (CacheLibrary store = new CacheLibrary(StoreLocation.LOCATION))
 		{
 			store.load();
 		}
@@ -50,7 +51,7 @@ public class StoreLoadTest
 	@Test
 	public void testSave() throws IOException
 	{
-		try (Store store = new Store(StoreLocation.LOCATION))
+		try (CacheLibrary store = new CacheLibrary(StoreLocation.LOCATION))
 		{
 			store.load();
 
@@ -60,7 +61,7 @@ public class StoreLoadTest
 				Files.copy(f, new File(testStoreFile, f.getName()));
 			}
 
-			try (Store testStore = new Store(testStoreFile))
+			try (CacheLibrary testStore = new CacheLibrary(testStoreFile))
 			{
 				testStore.load();
 
@@ -69,7 +70,7 @@ public class StoreLoadTest
 				testStore.save();
 			}
 
-			try (Store testStore = new Store(testStoreFile))
+			try (CacheLibrary testStore = new CacheLibrary(testStoreFile))
 			{
 				testStore.load();
 

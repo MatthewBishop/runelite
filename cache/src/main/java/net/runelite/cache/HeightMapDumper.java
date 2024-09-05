@@ -27,7 +27,7 @@ package net.runelite.cache;
 import java.awt.Color;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
-import net.runelite.cache.fs.Store;
+import com.displee.cache.CacheLibrary;
 import net.runelite.cache.region.Region;
 import net.runelite.cache.region.RegionLoader;
 import net.runelite.cache.util.KeyProvider;
@@ -41,10 +41,10 @@ public class HeightMapDumper
 	private static final int MAP_SCALE = 1;
 	private static final float MAX_HEIGHT = 2048f;
 
-	private final Store store;
+	private final CacheLibrary store;
 	private RegionLoader regionLoader;
 
-	public HeightMapDumper(Store store)
+	public HeightMapDumper(CacheLibrary store)
 	{
 		this.store = store;
 	}

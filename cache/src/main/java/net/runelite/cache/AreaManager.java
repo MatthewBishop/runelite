@@ -36,14 +36,14 @@ import net.runelite.cache.fs.ArchiveFiles;
 import net.runelite.cache.fs.FSFile;
 import net.runelite.cache.fs.Index;
 import net.runelite.cache.fs.Storage;
-import net.runelite.cache.fs.Store;
+import com.displee.cache.CacheLibrary;
 
 public class AreaManager
 {
-	private final Store store;
+	private final CacheLibrary store;
 	private final Map<Integer, AreaDefinition> areas = new HashMap<>();
 
-	public AreaManager(Store store)
+	public AreaManager(CacheLibrary store)
 	{
 		this.store = store;
 	}
@@ -51,7 +51,7 @@ public class AreaManager
 	public void load() throws IOException
 	{
 		Storage storage = store.getStorage();
-		Index index = store.getIndex(IndexType.CONFIGS);
+		Index index = store.index(IndexType.CONFIGS);
 		Archive archive = index.getArchive(ConfigType.AREA.getId());
 
 		byte[] archiveData = storage.loadArchive(archive);

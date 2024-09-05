@@ -35,16 +35,16 @@ import net.runelite.cache.fs.ArchiveFiles;
 import net.runelite.cache.fs.FSFile;
 import net.runelite.cache.fs.Index;
 import net.runelite.cache.fs.Storage;
-import net.runelite.cache.fs.Store;
+import com.displee.cache.CacheLibrary;
 import net.runelite.cache.util.Namer;
 
 public class InterfaceManager
 {
-	private final Store store;
+	private final CacheLibrary store;
 	private InterfaceDefinition[][] interfaces;
 	private final Namer namer = new Namer();
 
-	public InterfaceManager(Store store)
+	public InterfaceManager(CacheLibrary store)
 	{
 		this.store = store;
 	}
@@ -54,7 +54,7 @@ public class InterfaceManager
 		InterfaceLoader loader = new InterfaceLoader();
 
 		Storage storage = store.getStorage();
-		Index index = store.getIndex(IndexType.INTERFACES);
+		Index index = store.index(IndexType.INTERFACES);
 
 		int max = index.getArchives().stream().mapToInt(a -> a.getArchiveId()).max().getAsInt();
 		interfaces = new InterfaceDefinition[max + 1][];

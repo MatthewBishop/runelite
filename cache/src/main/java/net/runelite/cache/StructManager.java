@@ -36,14 +36,14 @@ import net.runelite.cache.fs.ArchiveFiles;
 import net.runelite.cache.fs.FSFile;
 import net.runelite.cache.fs.Index;
 import net.runelite.cache.fs.Storage;
-import net.runelite.cache.fs.Store;
+import com.displee.cache.CacheLibrary;
 
 public class StructManager implements StructProvider
 {
-	private final Store store;
+	private final CacheLibrary store;
 	private final Map<Integer, StructDefinition> structs = new HashMap<>();
 
-	public StructManager(Store store)
+	public StructManager(CacheLibrary store)
 	{
 		this.store = store;
 	}
@@ -53,7 +53,7 @@ public class StructManager implements StructProvider
 		StructLoader loader = new StructLoader();
 
 		Storage storage = store.getStorage();
-		Index index = store.getIndex(IndexType.CONFIGS);
+		Index index = store.index(IndexType.CONFIGS);
 		Archive archive = index.getArchive(ConfigType.STRUCT.getId());
 
 		byte[] archiveData = storage.loadArchive(archive);

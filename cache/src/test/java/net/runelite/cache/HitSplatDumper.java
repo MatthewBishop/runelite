@@ -38,7 +38,7 @@ import net.runelite.cache.fs.ArchiveFiles;
 import net.runelite.cache.fs.FSFile;
 import net.runelite.cache.fs.Index;
 import net.runelite.cache.fs.Storage;
-import net.runelite.cache.fs.Store;
+import com.displee.cache.CacheLibrary;
 import org.junit.Ignore;
 import org.junit.Rule;
 import org.junit.Test;
@@ -59,12 +59,12 @@ public class HitSplatDumper
 		File dumpDir = folder.newFolder();
 		int count = 0;
 
-		try (Store store = new Store(StoreLocation.LOCATION))
+		try (CacheLibrary store = new CacheLibrary(StoreLocation.LOCATION))
 		{
 			store.load();
 
 			Storage storage = store.getStorage();
-			Index index = store.getIndex(IndexType.CONFIGS);
+			Index index = store.index(IndexType.CONFIGS);
 			Archive archive = index.getArchive(ConfigType.HITSPLAT.getId());
 
 			HitSplatLoader loader = new HitSplatLoader();

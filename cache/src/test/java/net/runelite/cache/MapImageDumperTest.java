@@ -28,7 +28,7 @@ import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
 import javax.imageio.ImageIO;
-import net.runelite.cache.fs.Store;
+import com.displee.cache.CacheLibrary;
 import net.runelite.cache.region.Region;
 import net.runelite.cache.region.RegionLoader;
 import net.runelite.cache.util.XteaKeyManager;
@@ -53,7 +53,7 @@ public class MapImageDumperTest
 		File base = StoreLocation.LOCATION,
 			outDir = folder.newFolder();
 
-		try (Store store = new Store(base))
+		try (CacheLibrary store = new CacheLibrary(base))
 		{
 			store.load();
 
@@ -82,7 +82,7 @@ public class MapImageDumperTest
 		File base = StoreLocation.LOCATION,
 			outDir = folder.newFolder();
 
-		try (Store store = new Store(base))
+		try (CacheLibrary store = new CacheLibrary(base))
 		{
 			store.load();
 

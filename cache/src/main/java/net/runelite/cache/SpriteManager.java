@@ -40,16 +40,16 @@ import net.runelite.cache.definitions.providers.SpriteProvider;
 import net.runelite.cache.fs.Archive;
 import net.runelite.cache.fs.Index;
 import net.runelite.cache.fs.Storage;
-import net.runelite.cache.fs.Store;
+import com.displee.cache.CacheLibrary;
 import net.runelite.cache.util.Djb2;
 
 public class SpriteManager implements SpriteProvider
 {
-	private final Store store;
+	private final CacheLibrary store;
 	private final Multimap<Integer, SpriteDefinition> sprites = LinkedListMultimap.create();
 	private final Map<Integer, Integer> spriteIdsByArchiveNameHash = new HashMap<>();
 
-	public SpriteManager(Store store)
+	public SpriteManager(CacheLibrary store)
 	{
 		this.store = store;
 	}
@@ -57,7 +57,7 @@ public class SpriteManager implements SpriteProvider
 	public void load() throws IOException
 	{
 		Storage storage = store.getStorage();
-		Index index = store.getIndex(IndexType.SPRITES);
+		Index index = store.index(IndexType.SPRITES);
 
 		for (Archive a : index.getArchives())
 		{

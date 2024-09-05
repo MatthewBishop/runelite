@@ -27,7 +27,7 @@ package net.runelite.cache;
 
 import java.io.File;
 import java.io.IOException;
-import net.runelite.cache.fs.Store;
+import com.displee.cache.CacheLibrary;
 import org.junit.Ignore;
 import org.junit.Rule;
 import org.junit.Test;
@@ -49,7 +49,7 @@ public class ItemManagerTest
 		File dumpDir = folder.newFolder(),
 			javaDir = folder.newFolder();
 
-		Store store = new Store(StoreLocation.LOCATION);
+		CacheLibrary store = new CacheLibrary(StoreLocation.LOCATION);
 		store.load();
 
 		ItemManager dumper = new ItemManager(

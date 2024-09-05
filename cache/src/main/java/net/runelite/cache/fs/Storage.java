@@ -24,18 +24,20 @@
  */
 package net.runelite.cache.fs;
 
+import com.displee.cache.CacheLibrary;
+
 import java.io.IOException;
 
 public interface Storage extends AutoCloseable
 {
-	void init(Store store) throws IOException;
+	void init(CacheLibrary store) throws IOException;
 
 	@Override
 	void close() throws IOException;
 
-	void load(Store store) throws IOException;
+	void load(CacheLibrary store) throws IOException;
 
-	void save(Store store) throws IOException;
+	void save(CacheLibrary store) throws IOException;
 
 	byte[] load(int index, int archive) throws IOException;
 

@@ -40,7 +40,7 @@ import net.runelite.cache.definitions.loaders.ModelLoader;
 import net.runelite.cache.definitions.providers.ModelProvider;
 import net.runelite.cache.fs.Archive;
 import net.runelite.cache.fs.Index;
-import net.runelite.cache.fs.Store;
+import com.displee.cache.CacheLibrary;
 import org.junit.Ignore;
 import org.junit.Rule;
 import org.junit.Test;
@@ -61,7 +61,7 @@ public class ItemSpriteFactoryTest
 
 		int count = 0;
 
-		try (Store store = new Store(base))
+		try (CacheLibrary store = new CacheLibrary(base))
 		{
 			store.load();
 
@@ -74,7 +74,7 @@ public class ItemSpriteFactoryTest
 				@Override
 				public ModelDefinition provide(int modelId) throws IOException
 				{
-					Index models = store.getIndex(IndexType.MODELS);
+					Index models = store.index(IndexType.MODELS);
 					Archive archive = models.getArchive(modelId);
 
 					byte[] data = archive.decompress(store.getStorage().loadArchive(archive));

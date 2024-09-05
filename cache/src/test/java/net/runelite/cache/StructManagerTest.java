@@ -32,7 +32,7 @@ import java.io.IOException;
 import java.nio.charset.Charset;
 import java.util.Map;
 import net.runelite.cache.definitions.StructDefinition;
-import net.runelite.cache.fs.Store;
+import com.displee.cache.CacheLibrary;
 import org.junit.Rule;
 import org.junit.Test;
 import org.junit.rules.TemporaryFolder;
@@ -54,7 +54,7 @@ public class StructManagerTest
 		File dumpDir = folder.newFolder();
 		int count = 0;
 
-		try (Store store = new Store(StoreLocation.LOCATION))
+		try (CacheLibrary store = new CacheLibrary(StoreLocation.LOCATION))
 		{
 			store.load();
 			StructManager loader = new StructManager(store);

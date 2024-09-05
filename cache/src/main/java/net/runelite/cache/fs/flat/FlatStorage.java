@@ -43,7 +43,7 @@ import java.util.Map;
 import net.runelite.cache.fs.Archive;
 import net.runelite.cache.fs.Index;
 import net.runelite.cache.fs.Storage;
-import net.runelite.cache.fs.Store;
+import com.displee.cache.CacheLibrary;
 import net.runelite.cache.index.FileData;
 
 /**
@@ -83,7 +83,7 @@ public class FlatStorage implements Storage
 	}
 
 	@Override
-	public void init(Store store) throws IOException
+	public void init(CacheLibrary store) throws IOException
 	{
 		String[] idxs = listFlatcacheFiles();
 		for (String idx : idxs)
@@ -99,7 +99,7 @@ public class FlatStorage implements Storage
 	}
 
 	@Override
-	public void load(Store store) throws IOException
+	public void load(CacheLibrary store) throws IOException
 	{
 		for (Index idx : store.getIndexes())
 		{
@@ -205,7 +205,7 @@ public class FlatStorage implements Storage
 	}
 
 	@Override
-	public void save(Store store) throws IOException
+	public void save(CacheLibrary store) throws IOException
 	{
 		store.getIndexes().sort(Comparator.comparingInt(Index::getId));
 		for (Index idx : store.getIndexes())

@@ -36,14 +36,14 @@ import net.runelite.cache.fs.ArchiveFiles;
 import net.runelite.cache.fs.FSFile;
 import net.runelite.cache.fs.Index;
 import net.runelite.cache.fs.Storage;
-import net.runelite.cache.fs.Store;
+import com.displee.cache.CacheLibrary;
 
 public class DBTableManager
 {
-	private final Store store;
+	private final CacheLibrary store;
 	private final Map<Integer, DBTableDefinition> tables = new HashMap<>();
 
-	public DBTableManager(Store store)
+	public DBTableManager(CacheLibrary store)
 	{
 		this.store = store;
 	}
@@ -53,7 +53,7 @@ public class DBTableManager
 		DBTableLoader loader = new DBTableLoader();
 
 		Storage storage = store.getStorage();
-		Index index = store.getIndex(IndexType.CONFIGS);
+		Index index = store.index(IndexType.CONFIGS);
 		Archive archive = index.getArchive(ConfigType.DBTABLE.getId());
 
 		// just in case the loader is being run on a cache that doesn't have them

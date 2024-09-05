@@ -26,7 +26,7 @@ package net.runelite.cache;
 
 import java.io.File;
 import java.io.IOException;
-import net.runelite.cache.fs.Store;
+import com.displee.cache.CacheLibrary;
 import org.apache.commons.cli.CommandLine;
 import org.apache.commons.cli.CommandLineParser;
 import org.apache.commons.cli.DefaultParser;
@@ -61,7 +61,7 @@ public class Cache
 
 		String cache = cmd.getOptionValue("cache");
 
-		Store store = loadStore(cache);
+		CacheLibrary store = loadStore(cache);
 
 		if (cmd.hasOption("items"))
 		{
@@ -121,14 +121,14 @@ public class Cache
 		}
 	}
 
-	private static Store loadStore(String cache) throws IOException
+	private static CacheLibrary loadStore(String cache) throws IOException
 	{
-		Store store = new Store(new File(cache));
+		CacheLibrary store = new CacheLibrary(new File(cache));
 		store.load();
 		return store;
 	}
 
-	private static void dumpItems(Store store, File itemdir) throws IOException
+	private static void dumpItems(CacheLibrary store, File itemdir) throws IOException
 	{
 		ItemManager dumper = new ItemManager(store);
 		dumper.load();
@@ -136,7 +136,7 @@ public class Cache
 		dumper.java(itemdir);
 	}
 
-	private static void dumpNpcs(Store store, File npcdir) throws IOException
+	private static void dumpNpcs(CacheLibrary store, File npcdir) throws IOException
 	{
 		NpcManager dumper = new NpcManager(store);
 		dumper.load();
@@ -144,7 +144,7 @@ public class Cache
 		dumper.java(npcdir);
 	}
 
-	private static void dumpObjects(Store store, File objectdir) throws IOException
+	private static void dumpObjects(CacheLibrary store, File objectdir) throws IOException
 	{
 		ObjectManager dumper = new ObjectManager(store);
 		dumper.load();
@@ -152,7 +152,7 @@ public class Cache
 		dumper.java(objectdir);
 	}
 
-	private static void dumpSprites(Store store, File spritedir) throws IOException
+	private static void dumpSprites(CacheLibrary store, File spritedir) throws IOException
 	{
 		SpriteManager dumper = new SpriteManager(store);
 		dumper.load();

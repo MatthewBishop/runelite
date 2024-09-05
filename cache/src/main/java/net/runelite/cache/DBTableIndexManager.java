@@ -36,14 +36,14 @@ import net.runelite.cache.fs.ArchiveFiles;
 import net.runelite.cache.fs.FSFile;
 import net.runelite.cache.fs.Index;
 import net.runelite.cache.fs.Storage;
-import net.runelite.cache.fs.Store;
+import com.displee.cache.CacheLibrary;
 
 public class DBTableIndexManager
 {
-	private final Store store;
+	private final CacheLibrary store;
 	private final Map<Integer, DBTableIndex> indexes = new HashMap<>();
 
-	public DBTableIndexManager(Store store)
+	public DBTableIndexManager(CacheLibrary store)
 	{
 		this.store = store;
 	}
@@ -53,7 +53,7 @@ public class DBTableIndexManager
 		DBTableIndexLoader loader = new DBTableIndexLoader();
 
 		Storage storage = store.getStorage();
-		Index index = store.getIndex(IndexType.DBTABLEINDEX);
+		Index index = store.index(IndexType.DBTABLEINDEX);
 		if (index == null)
 		{
 			return;

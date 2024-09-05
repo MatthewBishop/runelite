@@ -37,7 +37,7 @@ import net.runelite.cache.fs.ArchiveFiles;
 import net.runelite.cache.fs.FSFile;
 import net.runelite.cache.fs.Index;
 import net.runelite.cache.fs.Storage;
-import net.runelite.cache.fs.Store;
+import com.displee.cache.CacheLibrary;
 import org.junit.Rule;
 import org.junit.Test;
 import org.junit.rules.TemporaryFolder;
@@ -61,12 +61,12 @@ public class InventoryDumper
 
 		int count = 0;
 
-		try (Store store = new Store(base))
+		try (CacheLibrary store = new CacheLibrary(base))
 		{
 			store.load();
 
 			Storage storage = store.getStorage();
-			Index index = store.getIndex(IndexType.CONFIGS);
+			Index index = store.index(IndexType.CONFIGS);
 			Archive archive = index.getArchive(ConfigType.INV.getId());
 
 			byte[] archiveData = storage.loadArchive(archive);

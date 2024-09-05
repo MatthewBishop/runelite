@@ -55,7 +55,7 @@ import net.runelite.cache.fs.ArchiveFiles;
 import net.runelite.cache.fs.FSFile;
 import net.runelite.cache.fs.Index;
 import net.runelite.cache.fs.Storage;
-import net.runelite.cache.fs.Store;
+import com.displee.cache.CacheLibrary;
 import net.runelite.cache.item.RSTextureProvider;
 import net.runelite.cache.models.JagexColor;
 import net.runelite.cache.region.Location;
@@ -84,7 +84,7 @@ public class MapImageDumper
 	private final int wallColor = (238 + (int) (random() * 20.0D) - 10 << 16) + (238 + (int) (random() * 20.0D) - 10 << 8) + (238 + (int) (random() * 20.0D) - 10);
 	private final int doorColor = 238 + (int) (random() * 20.0D) - 10 << 16;
 
-	private final Store store;
+	private final CacheLibrary store;
 
 	private final Map<Integer, UnderlayDefinition> underlays = new HashMap<>();
 	private final Map<Integer, OverlayDefinition> overlays = new HashMap<>();
@@ -138,12 +138,12 @@ public class MapImageDumper
 	@Setter
 	private boolean lowMemory = true;
 
-	public MapImageDumper(Store store, KeyProvider keyProvider)
+	public MapImageDumper(CacheLibrary store, KeyProvider keyProvider)
 	{
 		this(store, new RegionLoader(store, keyProvider));
 	}
 
-	public MapImageDumper(Store store, RegionLoader regionLoader)
+	public MapImageDumper(CacheLibrary store, RegionLoader regionLoader)
 	{
 		this.store = store;
 		this.regionLoader = regionLoader;
@@ -188,7 +188,7 @@ public class MapImageDumper
 		File outDir = new File(outputDirectory);
 		outDir.mkdirs();
 
-		try (Store store = new Store(base))
+		try (CacheLibrary store = new CacheLibrary(base))
 		{
 			store.load();
 
@@ -1776,10 +1776,10 @@ public class MapImageDumper
 		log.debug("East most region:  {}", regionLoader.getHighestX().getBaseX());
 	}
 
-	private void loadUnderlays(Store store) throws IOException
+	private void loadUnderlays(CacheLibrary store) throws IOException
 	{
 		Storage storage = store.getStorage();
-		Index index = store.getIndex(IndexType.CONFIGS);
+		Index index = store.index(IndexType.CONFIGS);
 		Archive archive = index.getArchive(ConfigType.UNDERLAY.getId());
 
 		byte[] archiveData = storage.loadArchive(archive);
@@ -1799,10 +1799,10 @@ public class MapImageDumper
 		return underlays.get(id);
 	}
 
-	private void loadOverlays(Store store) throws IOException
+	private void loadOverlays(CacheLibrary store) throws IOException
 	{
 		Storage storage = store.getStorage();
-		Index index = store.getIndex(IndexType.CONFIGS);
+		Index index = store.index(IndexType.CONFIGS);
 		Archive archive = index.getArchive(ConfigType.OVERLAY.getId());
 
 		byte[] archiveData = storage.loadArchive(archive);
@@ -1825,7 +1825,7 @@ public class MapImageDumper
 	private void loadSprites() throws IOException
 	{
 		Storage storage = store.getStorage();
-		Index index = store.getIndex(IndexType.SPRITES);
+		Index index = store.index(IndexType.SPRITES);
 		Archive a = index.findArchiveByName("mapscene");
 		byte[] contents = a.decompress(storage.loadArchive(a));
 

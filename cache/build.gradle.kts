@@ -179,6 +179,8 @@ configurations.compileOnly.get().extendsFrom(configurations["annotationProcessor
 description = "Cache"
 
 dependencies {
+    implementation("com.displee:rs-cache-library:7.1.5")
+
     annotationProcessor(group = "org.projectlombok", name = "lombok", version = ProjectVersions.lombokVersion)
 
     compileOnly(group = "org.projectlombok", name = "lombok", version = ProjectVersions.lombokVersion)

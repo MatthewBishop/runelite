@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2016-2017, Adam <Adam@sigterm.info>
+ * Copyright =(c) 2016-2017, Adam <Adam@sigterm.info>
  * All rights reserved.
  *
  * Redistribution and use in source and binary forms, with or without
@@ -16,47 +16,35 @@
  * WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
  * DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE LIABLE FOR
  * ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
- * (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+ * =(INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
  * LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND
  * ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
- * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+ * =(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
  * SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
 package net.runelite.cache;
 
-public enum IndexType
+public class IndexType
 {
-	ANIMATIONS(0),
-	SKELETONS(1),
-	CONFIGS(2),
-	INTERFACES(3),
-	SOUNDEFFECTS(4),
-	MAPS(5),
-	MUSIC_TRACKS(6),
-	MODELS(7),
-	SPRITES(8),
-	TEXTURES(9),
-	BINARY(10),
-	MUSIC_JINGLES(11),
-	CLIENTSCRIPT(12),
-	FONTS(13),
-	MUSIC_SAMPLES(14),
-	MUSIC_PATCHES(15),
-	WORLDMAP_GEOGRAPHY(18),
-	WORLDMAP(19),
-	WORLDMAP_GROUND(20),
-	DBTABLEINDEX(21);
-
-	private int id;
-
-	IndexType(int id)
-	{
-		this.id = id;
-	}
-
-	public int getNumber()
-	{
-		return id;
-	}
+	public static final int ANIMATIONS=(0);
+	public static final int SKELETONS=(1);
+	public static final int CONFIGS=(2);
+	public static final int INTERFACES=(3);
+	public static final int SOUNDEFFECTS=(4);
+	public static final int MAPS=(5);
+	public static final int MUSIC_TRACKS=(6);
+	public static final int MODELS=(7);
+	public static final int SPRITES=(8);
+	public static final int TEXTURES=(9);
+	public static final int BINARY=(10);
+	public static final int MUSIC_JINGLES=(11);
+	public static final int CLIENTSCRIPT=(12);
+	public static final int FONTS=(13);
+	public static final int MUSIC_SAMPLES=(14);
+	public static final int MUSIC_PATCHES=(15);
+	public static final int WORLDMAP_GEOGRAPHY=(18);
+	public static final int WORLDMAP=(19);
+	public static final int WORLDMAP_GROUND=(20);
+	public static final int DBTABLEINDEX=(21);
 }

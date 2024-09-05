@@ -35,7 +35,7 @@ import net.runelite.cache.definitions.loaders.TrackLoader;
 import net.runelite.cache.fs.Archive;
 import net.runelite.cache.fs.Index;
 import net.runelite.cache.fs.Storage;
-import net.runelite.cache.fs.Store;
+import com.displee.cache.CacheLibrary;
 import net.runelite.cache.util.Djb2Manager;
 import org.junit.Ignore;
 import org.junit.Rule;
@@ -62,13 +62,13 @@ public class TrackDumperTest
 
 		djb2.load();
 
-		try (Store store = new Store(StoreLocation.LOCATION))
+		try (CacheLibrary store = new CacheLibrary(StoreLocation.LOCATION))
 		{
 			store.load();
 
 			Storage storage = store.getStorage();
-			Index index = store.getIndex(IndexType.MUSIC_TRACKS);
-			Index index2 = store.getIndex(IndexType.MUSIC_JINGLES);
+			Index index = store.index(IndexType.MUSIC_TRACKS);
+			Index index2 = store.index(IndexType.MUSIC_JINGLES);
 
 			for (Archive archive : index.getArchives())
 			{

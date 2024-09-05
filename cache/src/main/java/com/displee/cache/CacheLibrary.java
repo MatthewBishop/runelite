@@ -22,7 +22,7 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
  * SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package net.runelite.cache.fs;
+package com.displee.cache;
 
 import java.io.Closeable;
 import java.io.File;
@@ -31,24 +31,26 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import net.runelite.cache.IndexType;
+import net.runelite.cache.fs.Index;
+import net.runelite.cache.fs.Storage;
 import net.runelite.cache.fs.jagex.DiskStorage;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-public final class Store implements Closeable
+public final class CacheLibrary implements Closeable
 {
-	private static final Logger logger = LoggerFactory.getLogger(Store.class);
+	private static final Logger logger = LoggerFactory.getLogger(CacheLibrary.class);
 
 	private final Storage storage;
 	private final List<Index> indexes = new ArrayList<>();
 
-	public Store(File folder) throws IOException
+	public CacheLibrary(File folder) throws IOException
 	{
 		storage = new DiskStorage(folder);
 		storage.init(this);
 	}
 
-	public Store(Storage storage) throws IOException
+	public CacheLibrary(Storage storage) throws IOException
 	{
 		this.storage = storage;
 
@@ -85,7 +87,7 @@ public final class Store implements Closeable
 		{
 			return false;
 		}
-		final Store other = (Store) obj;
+		final CacheLibrary other = (CacheLibrary) obj;
 		if (!Objects.equals(this.indexes, other.indexes))
 		{
 			return false;
@@ -130,12 +132,7 @@ public final class Store implements Closeable
 		return indexes;
 	}
 
-	public Index getIndex(IndexType type)
-	{
-		return findIndex(type.getNumber());
-	}
-
-	public Index findIndex(int id)
+	public Index index(int id)
 	{
 		for (Index i : indexes)
 		{

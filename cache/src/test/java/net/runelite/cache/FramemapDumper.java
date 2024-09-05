@@ -35,7 +35,7 @@ import net.runelite.cache.definitions.loaders.FramemapLoader;
 import net.runelite.cache.fs.Archive;
 import net.runelite.cache.fs.Index;
 import net.runelite.cache.fs.Storage;
-import net.runelite.cache.fs.Store;
+import com.displee.cache.CacheLibrary;
 import org.junit.Ignore;
 import org.junit.Rule;
 import org.junit.Test;
@@ -61,12 +61,12 @@ public class FramemapDumper
 
 		int count = 0;
 
-		try (Store store = new Store(base))
+		try (CacheLibrary store = new CacheLibrary(base))
 		{
 			store.load();
 
 			Storage storage = store.getStorage();
-			Index index = store.getIndex(IndexType.SKELETONS);
+			Index index = store.index(IndexType.SKELETONS);
 
 			for (Archive archive : index.getArchives())
 			{

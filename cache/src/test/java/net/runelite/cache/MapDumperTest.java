@@ -39,7 +39,7 @@ import net.runelite.cache.definitions.loaders.MapLoader;
 import net.runelite.cache.fs.Archive;
 import net.runelite.cache.fs.Index;
 import net.runelite.cache.fs.Storage;
-import net.runelite.cache.fs.Store;
+import com.displee.cache.CacheLibrary;
 import net.runelite.cache.util.XteaKeyManager;
 import org.junit.Ignore;
 import org.junit.Rule;
@@ -66,12 +66,12 @@ public class MapDumperTest
 			outDir = folder.newFolder();
 		XteaKeyManager keyManager = new XteaKeyManager();
 
-		try (Store store = new Store(base))
+		try (CacheLibrary store = new CacheLibrary(base))
 		{
 			store.load();
 
 			Storage storage = store.getStorage();
-			Index index = store.getIndex(IndexType.MAPS);
+			Index index = store.index(IndexType.MAPS);
 
 			for (int i = 0; i < MAX_REGIONS; i++)
 			{
@@ -114,11 +114,11 @@ public class MapDumperTest
 		}
 	}
 
-	private Map<MapDefinition, LocationsDefinition> loadRegions(Store store) throws IOException
+	private Map<MapDefinition, LocationsDefinition> loadRegions(CacheLibrary store) throws IOException
 	{
 		Map<MapDefinition, LocationsDefinition> mapMap = new HashMap<>();
 		Storage storage = store.getStorage();
-		Index index = store.getIndex(IndexType.MAPS);
+		Index index = store.index(IndexType.MAPS);
 		XteaKeyManager keyManager = new XteaKeyManager();
 
 		for (int i = 0; i < MAX_REGIONS; ++i)
@@ -168,7 +168,7 @@ public class MapDumperTest
 		File base = StoreLocation.LOCATION,
 			outDir = folder.newFolder();
 
-		try (Store store = new Store(base))
+		try (CacheLibrary store = new CacheLibrary(base))
 		{
 			store.load();
 

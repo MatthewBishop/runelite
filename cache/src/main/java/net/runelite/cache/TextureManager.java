@@ -35,14 +35,14 @@ import net.runelite.cache.fs.ArchiveFiles;
 import net.runelite.cache.fs.FSFile;
 import net.runelite.cache.fs.Index;
 import net.runelite.cache.fs.Storage;
-import net.runelite.cache.fs.Store;
+import com.displee.cache.CacheLibrary;
 
 public class TextureManager implements TextureProvider
 {
-	private final Store store;
+	private final CacheLibrary store;
 	private final List<TextureDefinition> textures = new ArrayList<>();
 
-	public TextureManager(Store store)
+	public TextureManager(CacheLibrary store)
 	{
 		this.store = store;
 	}
@@ -50,7 +50,7 @@ public class TextureManager implements TextureProvider
 	public void load() throws IOException
 	{
 		Storage storage = store.getStorage();
-		Index index = store.getIndex(IndexType.TEXTURES);
+		Index index = store.index(IndexType.TEXTURES);
 		Archive archive = index.getArchive(0);
 
 		byte[] archiveData = storage.loadArchive(archive);

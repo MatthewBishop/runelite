@@ -27,6 +27,8 @@ package net.runelite.cache.fs;
 import java.io.File;
 import java.io.IOException;
 import java.util.Random;
+
+import com.displee.cache.CacheLibrary;
 import net.runelite.cache.StoreLocation;
 import net.runelite.cache.index.FileData;
 import org.junit.Assert;
@@ -44,7 +46,7 @@ public class StoreTest
 	@Test
 	public void testOneFile() throws IOException
 	{
-		try (Store store = new Store(folder.getRoot()))
+		try (CacheLibrary store = new CacheLibrary(folder.getRoot()))
 		{
 			Index index = store.addIndex(0);
 			Archive archive = index.addArchive(0);
@@ -55,7 +57,7 @@ public class StoreTest
 
 			store.save();
 
-			try (Store store2 = new Store(folder.getRoot()))
+			try (CacheLibrary store2 = new CacheLibrary(folder.getRoot()))
 			{
 				store2.load();
 
@@ -70,7 +72,7 @@ public class StoreTest
 		Random random = new Random(42L);
 		File root = folder.newFolder();
 
-		try (Store store = new Store(root))
+		try (CacheLibrary store = new CacheLibrary(root))
 		{
 			Index index = store.addIndex(0);
 			Archive archive = index.addArchive(0);
@@ -87,7 +89,7 @@ public class StoreTest
 
 			store.save();
 
-			try (Store store2 = new Store(root))
+			try (CacheLibrary store2 = new CacheLibrary(root))
 			{
 				store2.load();
 
@@ -102,7 +104,7 @@ public class StoreTest
 		Random random = new Random(43L);
 		File root = folder.newFolder();
 
-		try (Store store = new Store(root))
+		try (CacheLibrary store = new CacheLibrary(root))
 		{
 			Index index = store.addIndex(0);
 			Index index2 = store.addIndex(1);
@@ -140,7 +142,7 @@ public class StoreTest
 
 			store.save();
 
-			try (Store store2 = new Store(root))
+			try (CacheLibrary store2 = new CacheLibrary(root))
 			{
 				store2.load();
 

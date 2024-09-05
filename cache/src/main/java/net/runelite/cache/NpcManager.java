@@ -38,15 +38,15 @@ import net.runelite.cache.fs.ArchiveFiles;
 import net.runelite.cache.fs.FSFile;
 import net.runelite.cache.fs.Index;
 import net.runelite.cache.fs.Storage;
-import net.runelite.cache.fs.Store;
+import com.displee.cache.CacheLibrary;
 import net.runelite.cache.util.IDClass;
 
 public class NpcManager
 {
-	private final Store store;
+	private final CacheLibrary store;
 	private final Map<Integer, NpcDefinition> npcs = new HashMap<>();
 
-	public NpcManager(Store store)
+	public NpcManager(CacheLibrary store)
 	{
 		this.store = store;
 	}
@@ -56,7 +56,7 @@ public class NpcManager
 		NpcLoader loader = new NpcLoader();
 
 		Storage storage = store.getStorage();
-		Index index = store.getIndex(IndexType.CONFIGS);
+		Index index = store.index(IndexType.CONFIGS);
 		Archive archive = index.getArchive(ConfigType.NPC.getId());
 
 		loader.configureForRevision(archive.getRevision());

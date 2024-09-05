@@ -41,7 +41,7 @@ import net.runelite.cache.fs.ArchiveFiles;
 import net.runelite.cache.fs.FSFile;
 import net.runelite.cache.fs.Index;
 import net.runelite.cache.fs.Storage;
-import net.runelite.cache.fs.Store;
+import com.displee.cache.CacheLibrary;
 import org.junit.Ignore;
 import org.junit.Rule;
 import org.junit.Test;
@@ -67,13 +67,13 @@ public class FrameDumper
 
 		int count = 0;
 
-		try (Store store = new Store(base))
+		try (CacheLibrary store = new CacheLibrary(base))
 		{
 			store.load();
 
 			Storage storage = store.getStorage();
-			Index frameIndex = store.getIndex(IndexType.ANIMATIONS);
-			Index framemapIndex = store.getIndex(IndexType.SKELETONS);
+			Index frameIndex = store.index(IndexType.ANIMATIONS);
+			Index framemapIndex = store.index(IndexType.SKELETONS);
 
 			for (Archive archive : frameIndex.getArchives())
 			{
