@@ -11,3 +11,8 @@ project.properties
 .vscode
 .factorypath
 .DS_Store
+
+/cache/buildSrc/.gradle
+/cache/buildSrc/build
+/cache/.gradle
+/cache/build
