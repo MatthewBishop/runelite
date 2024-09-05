@@ -31,10 +31,10 @@ import java.util.HashMap;
 import java.util.Map;
 import net.runelite.cache.definitions.DBTableIndex;
 import net.runelite.cache.definitions.loaders.DBTableIndexLoader;
-import net.runelite.cache.fs.Archive;
+import com.displee.cache.index.archive.Archive;
 import net.runelite.cache.fs.ArchiveFiles;
-import net.runelite.cache.fs.FSFile;
-import net.runelite.cache.fs.Index;
+import com.displee.cache.index.archive.file.FSFile;
+import com.displee.cache.index.Index;
 import net.runelite.cache.fs.Storage;
 import com.displee.cache.CacheLibrary;
 

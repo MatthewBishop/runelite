@@ -26,9 +26,9 @@ package net.runelite.cache;
 
 import net.runelite.cache.definitions.FontDefinition;
 import net.runelite.cache.definitions.loaders.FontLoader;
-import net.runelite.cache.fs.Archive;
-import net.runelite.cache.fs.FSFile;
-import net.runelite.cache.fs.Index;
+import com.displee.cache.index.archive.Archive;
+import com.displee.cache.index.archive.file.FSFile;
+import com.displee.cache.index.Index;
 import net.runelite.cache.fs.Storage;
 import com.displee.cache.CacheLibrary;
 import net.runelite.cache.util.Djb2;

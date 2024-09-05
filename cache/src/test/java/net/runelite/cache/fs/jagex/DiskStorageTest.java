@@ -26,9 +26,9 @@ package net.runelite.cache.fs.jagex;
 
 import java.io.File;
 import net.runelite.cache.StoreLocation;
-import net.runelite.cache.fs.Archive;
+import com.displee.cache.index.archive.Archive;
 import net.runelite.cache.fs.Container;
-import net.runelite.cache.fs.Index;
+import com.displee.cache.index.Index;
 import com.displee.cache.CacheLibrary;
 import net.runelite.cache.index.FileData;
 import org.junit.Test;

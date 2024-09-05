@@ -23,7 +23,7 @@
  * SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
-package net.runelite.cache.fs;
+package com.displee.cache.index.archive.file;
 
 import java.util.Arrays;
 

@@ -30,8 +30,8 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
-import net.runelite.cache.IndexType;
-import net.runelite.cache.fs.Index;
+
+import com.displee.cache.index.Index;
 import net.runelite.cache.fs.Storage;
 import net.runelite.cache.fs.jagex.DiskStorage;
 import org.slf4j.Logger;

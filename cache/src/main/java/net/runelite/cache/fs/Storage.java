@@ -25,6 +25,7 @@
 package net.runelite.cache.fs;
 
 import com.displee.cache.CacheLibrary;
+import com.displee.cache.index.archive.Archive;
 
 import java.io.IOException;
 

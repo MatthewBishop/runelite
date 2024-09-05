@@ -24,6 +24,7 @@
  */
 package net.runelite.cache.fs;
 
+import com.displee.cache.index.archive.file.FSFile;
 import com.google.common.base.Preconditions;
 import java.util.ArrayList;
 import java.util.Collections;
