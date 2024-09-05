@@ -29,7 +29,6 @@ import java.io.IOException;
 import java.nio.file.Files;
 import com.displee.cache.index.archive.Archive;
 import com.displee.cache.index.Index;
-import net.runelite.cache.fs.Storage;
 import com.displee.cache.CacheLibrary;
 import org.junit.Rule;
 import org.junit.Test;
@@ -47,21 +46,18 @@ public class TitleDumper
 	@Test
 	public void extract() throws IOException
 	{
-		File base = StoreLocation.LOCATION,
-			outFile = folder.newFile();
+		File outFile = folder.newFile();
 
-		try (CacheLibrary store = new CacheLibrary(base))
-		{
-			store.load();
+		CacheLibrary store = new CacheLibrary(StoreLocation.LOCATION, false, null);
 
-			Storage storage = store.getStorage();
-			Index index = store.index(IndexType.BINARY);
-			Archive archive = index.findArchiveByName("title.jpg");
-			byte[] contents = archive.decompress(storage.loadArchive(archive));
+		Index index = store.index(IndexType.BINARY);
+		Archive archive = index.archive("title.jpg");
+		byte[] contents = archive.file(0).getData();
 
-			Files.write(outFile.toPath(), contents);
-		}
+		Files.write(outFile.toPath(), contents);
 
 		logger.info("Dumped to {}", outFile);
+
+		store.close();
 	}
 }

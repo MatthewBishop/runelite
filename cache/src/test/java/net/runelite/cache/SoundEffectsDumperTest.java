@@ -34,7 +34,6 @@ import net.runelite.cache.definitions.loaders.sound.SoundEffectLoader;
 import net.runelite.cache.definitions.sound.SoundEffectDefinition;
 import com.displee.cache.index.archive.Archive;
 import com.displee.cache.index.Index;
-import net.runelite.cache.fs.Storage;
 import com.displee.cache.CacheLibrary;
 import org.junit.Ignore;
 import org.junit.Rule;
@@ -59,25 +58,23 @@ public class SoundEffectsDumperTest
 		File dumpDir = folder.newFolder();
 		int count = 0;
 
-		try (CacheLibrary store = new CacheLibrary(StoreLocation.LOCATION))
+		CacheLibrary store = new CacheLibrary(StoreLocation.LOCATION, false, null);
+
+		Index index = store.index(IndexType.SOUNDEFFECTS);
+
+		for (Archive archive : index.archives())
 		{
-			store.load();
+			byte[] contents = archive.file(0).getData();
 
-			Storage storage = store.getStorage();
-			Index index = store.index(IndexType.SOUNDEFFECTS);
+			SoundEffectLoader soundEffectLoader = new SoundEffectLoader();
+			SoundEffectDefinition soundEffect = soundEffectLoader.load(contents);
 
-			for (Archive archive : index.getArchives())
-			{
-				byte[] contents = archive.decompress(storage.loadArchive(archive));
-
-				SoundEffectLoader soundEffectLoader = new SoundEffectLoader();
-				SoundEffectDefinition soundEffect = soundEffectLoader.load(contents);
-
-				Files.asCharSink(new File(dumpDir, archive.getArchiveId() + ".json"), Charset.defaultCharset()).write(gson.toJson(soundEffect));
-				++count;
-			}
+			Files.asCharSink(new File(dumpDir, archive.getId() + ".json"), Charset.defaultCharset()).write(gson.toJson(soundEffect));
+			++count;
 		}
 
 		logger.info("Dumped {} sound effects to {}", count, dumpDir);
+
+		store.close();
 	}
 }

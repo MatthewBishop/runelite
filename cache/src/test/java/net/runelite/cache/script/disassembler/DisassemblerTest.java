@@ -34,7 +34,6 @@ import net.runelite.cache.definitions.ScriptDefinition;
 import net.runelite.cache.definitions.loaders.ScriptLoader;
 import com.displee.cache.index.archive.Archive;
 import com.displee.cache.index.Index;
-import net.runelite.cache.fs.Storage;
 import com.displee.cache.CacheLibrary;
 import org.junit.Rule;
 import org.junit.Test;
@@ -55,36 +54,34 @@ public class DisassemblerTest
 		File outDir = folder.newFolder();
 		int count = 0;
 
-		try (CacheLibrary store = new CacheLibrary(StoreLocation.LOCATION))
+		CacheLibrary store = new CacheLibrary(StoreLocation.LOCATION, false, null);
+
+		Index index = store.index(IndexType.CLIENTSCRIPT);
+		ScriptLoader loader = new ScriptLoader();
+
+		for (Archive archive : index.archives())
 		{
-			store.load();
+			byte[] contents = archive.file(0).getData();
 
-			Storage storage = store.getStorage();
-			Index index = store.index(IndexType.CLIENTSCRIPT);
-			ScriptLoader loader = new ScriptLoader();
-
-			for (Archive archive : index.getArchives())
+			if (contents == null)
 			{
-				byte[] contents = archive.decompress(storage.loadArchive(archive));
-
-				if (contents == null)
-				{
-					continue;
-				}
-
-				ScriptDefinition script = loader.load(archive.getArchiveId(), contents);
-
-				File outFile = new File(outDir, archive.getArchiveId() + ".rs2asm");
-
-				Disassembler disassembler = new Disassembler();
-				String out = disassembler.disassemble(script);
-
-				Files.write(out.getBytes(StandardCharsets.UTF_8), outFile);
-
-				++count;
+				continue;
 			}
+
+			ScriptDefinition script = loader.load(archive.getId(), contents);
+
+			File outFile = new File(outDir, archive.getId() + ".rs2asm");
+
+			Disassembler disassembler = new Disassembler();
+			String out = disassembler.disassemble(script);
+
+			Files.write(out.getBytes(StandardCharsets.UTF_8), outFile);
+
+			++count;
 		}
 
 		logger.info("Dumped {} scripts to {}", count, outDir);
+
+		store.close();
 	}
 }

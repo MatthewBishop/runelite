@@ -48,19 +48,16 @@ public class ObjectManagerTest
 		File dumpDir = folder.newFolder(),
 			javaDir = folder.newFolder();
 
-		try (CacheLibrary store = new CacheLibrary(StoreLocation.LOCATION))
-		{
-			store.load();
+		CacheLibrary store = new CacheLibrary(StoreLocation.LOCATION, false, null);
 
-			ObjectManager dumper = new ObjectManager(
-				store
-			);
-			dumper.load();
-			dumper.dump(dumpDir);
-			dumper.java(javaDir);
-		}
+		ObjectManager dumper = new ObjectManager(store);
+		dumper.load();
+		dumper.dump(dumpDir);
+		dumper.java(javaDir);
 
 		logger.info("Dumped to {}, java {}", dumpDir, javaDir);
+
+		store.close();
 	}
 
 }

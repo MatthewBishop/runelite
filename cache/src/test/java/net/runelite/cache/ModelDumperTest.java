@@ -32,7 +32,6 @@ import java.io.IOException;
 import net.runelite.cache.definitions.loaders.ModelLoader;
 import com.displee.cache.index.archive.Archive;
 import com.displee.cache.index.Index;
-import net.runelite.cache.fs.Storage;
 import com.displee.cache.CacheLibrary;
 import org.junit.Ignore;
 import org.junit.Rule;
@@ -55,25 +54,23 @@ public class ModelDumperTest
 		File modelDir = folder.newFolder("models");
 		int count = 0;
 
-		try (CacheLibrary store = new CacheLibrary(StoreLocation.LOCATION))
+		CacheLibrary store = new CacheLibrary(StoreLocation.LOCATION, false, null);
+
+		Index index = store.index(IndexType.MODELS);
+
+		for (Archive archive : index.archives())
 		{
-			store.load();
+			byte[] contents = archive.file(0).getData();
 
-			Storage storage = store.getStorage();
-			Index index = store.index(IndexType.MODELS);
+			ModelLoader loader = new ModelLoader();
+			loader.load(archive.getId(), contents);
 
-			for (Archive archive : index.getArchives())
-			{
-				byte[] contents = archive.decompress(storage.loadArchive(archive));
-
-				ModelLoader loader = new ModelLoader();
-				loader.load(archive.getArchiveId(), contents);
-
-				Files.write(contents, new File(modelDir, archive.getArchiveId() + ".model"));
-				++count;
-			}
+			Files.write(contents, new File(modelDir, archive.getId() + ".model"));
+			++count;
 		}
 
 		logger.info("Dumped {} models to {}", count, modelDir);
+
+		store.close();
 	}
 }

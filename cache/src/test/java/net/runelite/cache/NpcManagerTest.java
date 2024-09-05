@@ -48,19 +48,16 @@ public class NpcManagerTest
 		File dumpDir = folder.newFolder(),
 			javaDir = folder.newFolder();
 
-		try (CacheLibrary store = new CacheLibrary(StoreLocation.LOCATION))
-		{
-			store.load();
+		CacheLibrary store = new CacheLibrary(StoreLocation.LOCATION, false, null);
 
-			NpcManager dumper = new NpcManager(
-				store
-			);
-			dumper.load();
-			dumper.dump(dumpDir);
-			dumper.java(javaDir);
-		}
+		NpcManager dumper = new NpcManager(store);
+		dumper.load();
+		dumper.dump(dumpDir);
+		dumper.java(javaDir);
 
 		logger.info("Dumped to {}, java {}", dumpDir, javaDir);
+
+		store.close();
 	}
 
 }
