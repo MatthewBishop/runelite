@@ -42,22 +42,21 @@ public class ObjExporterTest
 	@Ignore
 	public void testExport() throws Exception
 	{
-		try (CacheLibrary store = new CacheLibrary(StoreLocation.LOCATION))
+		CacheLibrary store = new CacheLibrary(StoreLocation.LOCATION, false, null);
+
+		TextureManager tm = new TextureManager(store);
+		tm.load();
+
+		ModelLoader loader = new ModelLoader();
+		ModelDefinition model = loader.load(9638, Files.readAllBytes(new File("D:\\rs\\07\\cache\\models\\9638.model").toPath()));
+
+		ObjExporter exporter = new ObjExporter(tm, model);
+		try (PrintWriter objWriter = new PrintWriter(new FileWriter(new File("D:\\rs\\07\\temp\\9638.obj")));
+			 PrintWriter mtlWriter = new PrintWriter(new FileWriter(new File("D:\\rs\\07\\temp\\9638.mtl"))))
 		{
-			store.load();
-
-			TextureManager tm = new TextureManager(store);
-			tm.load();
-
-			ModelLoader loader = new ModelLoader();
-			ModelDefinition model = loader.load(9638, Files.readAllBytes(new File("D:\\rs\\07\\cache\\models\\9638.model").toPath()));
-
-			ObjExporter exporter = new ObjExporter(tm, model);
-			try (PrintWriter objWriter = new PrintWriter(new FileWriter(new File("D:\\rs\\07\\temp\\9638.obj")));
-				PrintWriter mtlWriter = new PrintWriter(new FileWriter(new File("D:\\rs\\07\\temp\\9638.mtl"))))
-			{
-				exporter.export(objWriter, mtlWriter);
-			}
+			exporter.export(objWriter, mtlWriter);
 		}
+
+		store.close();
 	}
 }

@@ -54,21 +54,21 @@ public class StructManagerTest
 		File dumpDir = folder.newFolder();
 		int count = 0;
 
-		try (CacheLibrary store = new CacheLibrary(StoreLocation.LOCATION))
+		CacheLibrary store = new CacheLibrary(StoreLocation.LOCATION, false, null);
+
+		StructManager loader = new StructManager(store);
+		loader.load();
+
+		for (Map.Entry<Integer, StructDefinition> struct : loader.getStructs().entrySet())
 		{
-			store.load();
-			StructManager loader = new StructManager(store);
-			loader.load();
+			StructDefinition def = struct.getValue();
 
-			for (Map.Entry<Integer, StructDefinition> struct : loader.getStructs().entrySet())
-			{
-				StructDefinition def = struct.getValue();
-
-				Files.asCharSink(new File(dumpDir, struct.getKey() + ".json"), Charset.defaultCharset()).write(gson.toJson(def));
-				++count;
-			}
+			Files.asCharSink(new File(dumpDir, struct.getKey() + ".json"), Charset.defaultCharset()).write(gson.toJson(def));
+			++count;
 		}
 
 		logger.info("Dumped {} structs to {}", count, dumpDir);
+
+		store.close();
 	}
 }

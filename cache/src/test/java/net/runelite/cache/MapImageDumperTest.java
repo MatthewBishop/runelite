@@ -50,58 +50,54 @@ public class MapImageDumperTest
 	@Ignore
 	public void dumpMap() throws IOException
 	{
-		File base = StoreLocation.LOCATION,
-			outDir = folder.newFolder();
+		File outDir = folder.newFolder();
 
-		try (CacheLibrary store = new CacheLibrary(base))
+		CacheLibrary store = new CacheLibrary(StoreLocation.LOCATION, false, null);
+
+		XteaKeyManager keyManager = new XteaKeyManager();
+		keyManager.loadKeys(null);
+
+		MapImageDumper dumper = new MapImageDumper(store, keyManager);
+		dumper.load();
+
+		for (int i = 0; i < Region.Z; ++i)
 		{
-			store.load();
+			BufferedImage image = dumper.drawMap(i);
 
-			XteaKeyManager keyManager = new XteaKeyManager();
-			keyManager.loadKeys(null);
+			File imageFile = new File(outDir, "img-" + i + ".png");
 
-			MapImageDumper dumper = new MapImageDumper(store, keyManager);
-			dumper.load();
-
-			for (int i = 0; i < Region.Z; ++i)
-			{
-				BufferedImage image = dumper.drawMap(i);
-
-				File imageFile = new File(outDir, "img-" + i + ".png");
-
-				ImageIO.write(image, "png", imageFile);
-				logger.info("Wrote image {}", imageFile);
-			}
+			ImageIO.write(image, "png", imageFile);
+			logger.info("Wrote image {}", imageFile);
 		}
+
+		store.close();
 	}
 
 	@Test
 	@Ignore
 	public void dumpRegions() throws Exception
 	{
-		File base = StoreLocation.LOCATION,
-			outDir = folder.newFolder();
+		File outDir = folder.newFolder();
 
-		try (CacheLibrary store = new CacheLibrary(base))
+		CacheLibrary store = new CacheLibrary(StoreLocation.LOCATION, false, null);
+
+		XteaKeyManager keyManager = new XteaKeyManager();
+		keyManager.loadKeys(null);
+
+		RegionLoader regionLoader = new RegionLoader(store, keyManager);
+		regionLoader.loadRegions();
+
+		MapImageDumper dumper = new MapImageDumper(store, regionLoader);
+		dumper.load();
+
+		int z = 0;
+		for (Region region : regionLoader.getRegions())
 		{
-			store.load();
-
-			XteaKeyManager keyManager = new XteaKeyManager();
-			keyManager.loadKeys(null);
-
-			RegionLoader regionLoader = new RegionLoader(store, keyManager);
-			regionLoader.loadRegions();
-
-			MapImageDumper dumper = new MapImageDumper(store, regionLoader);
-			dumper.load();
-
-			int z = 0;
-			for (Region region : regionLoader.getRegions())
-			{
-				File imageFile = new File(outDir, "img-" + z + "-" + region.getRegionID() + ".png");
-				BufferedImage image = dumper.drawRegion(region, z);
-				ImageIO.write(image, "png", imageFile);
-			}
+			File imageFile = new File(outDir, "img-" + z + "-" + region.getRegionID() + ".png");
+			BufferedImage image = dumper.drawRegion(region, z);
+			ImageIO.write(image, "png", imageFile);
 		}
+
+		store.close();
 	}
 }

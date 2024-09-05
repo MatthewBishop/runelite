@@ -50,25 +50,23 @@ public class AreaDumper
 	@Test
 	public void extract() throws IOException
 	{
-		File base = StoreLocation.LOCATION,
-			outDir = folder.newFolder();
+		File outDir = folder.newFolder();
 
 		int count = 0;
 
-		try (CacheLibrary store = new CacheLibrary(base))
+		CacheLibrary store = new CacheLibrary(StoreLocation.LOCATION, false, null);
+
+		AreaManager areaManager = new AreaManager(store);
+		areaManager.load();
+
+		for (AreaDefinition area : areaManager.getAreas())
 		{
-			store.load();
-
-			AreaManager areaManager = new AreaManager(store);
-			areaManager.load();
-
-			for (AreaDefinition area : areaManager.getAreas())
-			{
-				Files.asCharSink(new File(outDir, area.id + ".json"), Charset.defaultCharset()).write(gson.toJson(area));
-				++count;
-			}
+			Files.asCharSink(new File(outDir, area.id + ".json"), Charset.defaultCharset()).write(gson.toJson(area));
+			++count;
 		}
 
 		logger.info("Dumped {} areas to {}", count, outDir);
+
+		store.close();
 	}
 }

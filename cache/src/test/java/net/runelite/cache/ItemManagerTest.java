@@ -49,8 +49,7 @@ public class ItemManagerTest
 		File dumpDir = folder.newFolder(),
 			javaDir = folder.newFolder();
 
-		CacheLibrary store = new CacheLibrary(StoreLocation.LOCATION);
-		store.load();
+		CacheLibrary store = new CacheLibrary(StoreLocation.LOCATION, false, null);
 
 		ItemManager dumper = new ItemManager(
 			store
@@ -60,6 +59,8 @@ public class ItemManagerTest
 		dumper.java(javaDir);
 
 		logger.info("Dumped to {}, java {}", dumpDir, javaDir);
+
+		store.close();
 	}
 
 }

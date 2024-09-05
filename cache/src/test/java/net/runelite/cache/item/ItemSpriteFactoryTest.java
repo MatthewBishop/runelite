@@ -56,64 +56,62 @@ public class ItemSpriteFactoryTest
 	@Ignore
 	public void test() throws IOException
 	{
-		File base = StoreLocation.LOCATION,
-			outDir = folder.newFolder();
+		File outDir = folder.newFolder();
 
 		int count = 0;
 
-		try (CacheLibrary store = new CacheLibrary(base))
+		CacheLibrary store = new CacheLibrary(StoreLocation.LOCATION, false, null);
+
+		ItemManager itemManager = new ItemManager(store);
+		itemManager.load();
+		itemManager.link();
+
+		ModelProvider modelProvider = new ModelProvider()
 		{
-			store.load();
-
-			ItemManager itemManager = new ItemManager(store);
-			itemManager.load();
-			itemManager.link();
-
-			ModelProvider modelProvider = new ModelProvider()
+			@Override
+			public ModelDefinition provide(int modelId) throws IOException
 			{
-				@Override
-				public ModelDefinition provide(int modelId) throws IOException
-				{
-					Index models = store.index(IndexType.MODELS);
-					Archive archive = models.archive(modelId);
+				Index models = store.index(IndexType.MODELS);
+				Archive archive = models.archive(modelId);
 
-					byte[] data = archive.decompress(store.getStorage().loadArchive(archive));
-					ModelDefinition inventoryModel = new ModelLoader().load(modelId, data);
-					return inventoryModel;
-				}
-			};
+				byte[] data = archive.file(0).getData();
+				ModelDefinition inventoryModel = new ModelLoader().load(modelId, data);
+				return inventoryModel;
+			}
+		};
 
-			SpriteManager spriteManager = new SpriteManager(store);
-			spriteManager.load();
+		SpriteManager spriteManager = new SpriteManager(store);
+		spriteManager.load();
 
-			TextureManager textureManager = new TextureManager(store);
-			textureManager.load();
+		TextureManager textureManager = new TextureManager(store);
+		textureManager.load();
 
-			for (ItemDefinition itemDef : itemManager.getItems())
+		for (ItemDefinition itemDef : itemManager.getItems())
+		{
+			if (itemDef.name == null || itemDef.name.equalsIgnoreCase("null"))
 			{
-				if (itemDef.name == null || itemDef.name.equalsIgnoreCase("null"))
-				{
-					continue;
-				}
+				continue;
+			}
 
-				try
-				{
-					BufferedImage sprite = ItemSpriteFactory.createSprite(itemManager, modelProvider, spriteManager, textureManager,
+			try
+			{
+				BufferedImage sprite = ItemSpriteFactory.createSprite(itemManager, modelProvider, spriteManager, textureManager,
 						itemDef.id, 1, 1, 3153952, false);
 
-					File out = new File(outDir, itemDef.id + ".png");
-					BufferedImage img = sprite;
-					ImageIO.write(img, "PNG", out);
+				File out = new File(outDir, itemDef.id + ".png");
+				BufferedImage img = sprite;
+				ImageIO.write(img, "PNG", out);
 
-					++count;
-				}
-				catch (Exception ex)
-				{
-					log.warn("error dumping item {}", itemDef.id, ex);
-				}
+				++count;
+			}
+			catch (Exception ex)
+			{
+				log.warn("error dumping item {}", itemDef.id, ex);
 			}
 		}
 
 		log.info("Dumped {} item images to {}", count, outDir);
+
+		store.close();
 	}
 }

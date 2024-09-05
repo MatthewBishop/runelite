@@ -47,17 +47,16 @@ public class SpriteManagerTest
 	{
 		File dumpDir = folder.newFolder();
 
-		try (CacheLibrary store = new CacheLibrary(StoreLocation.LOCATION))
-		{
-			store.load();
+		CacheLibrary store = new CacheLibrary(StoreLocation.LOCATION, false, null);
 
-			SpriteManager dumper = new SpriteManager(
+		SpriteManager dumper = new SpriteManager(
 				store
-			);
-			dumper.load();
-			dumper.export(dumpDir);
-		}
+		);
+		dumper.load();
+		dumper.export(dumpDir);
 
 		logger.info("Dumped to {}", dumpDir);
+
+		store.close();
 	}
 }

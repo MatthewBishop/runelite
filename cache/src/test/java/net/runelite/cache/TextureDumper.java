@@ -50,25 +50,23 @@ public class TextureDumper
 	@Test
 	public void extract() throws IOException
 	{
-		File base = StoreLocation.LOCATION,
-			outDir = folder.newFolder();
+		File outDir = folder.newFolder();
 
 		int count = 0;
 
-		try (CacheLibrary store = new CacheLibrary(base))
+		CacheLibrary store = new CacheLibrary(StoreLocation.LOCATION, false, null);
+
+		TextureManager tm = new TextureManager(store);
+		tm.load();
+
+		for (TextureDefinition texture : tm.getTextures())
 		{
-			store.load();
-
-			TextureManager tm = new TextureManager(store);
-			tm.load();
-
-			for (TextureDefinition texture : tm.getTextures())
-			{
-				Files.asCharSink(new File(outDir, texture.getId() + ".json"), Charset.defaultCharset()).write(gson.toJson(texture));
-				++count;
-			}
+			Files.asCharSink(new File(outDir, texture.getId() + ".json"), Charset.defaultCharset()).write(gson.toJson(texture));
+			++count;
 		}
 
 		logger.info("Dumped {} textures to {}", count, outDir);
+
+		store.close();
 	}
 }

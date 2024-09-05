@@ -44,22 +44,20 @@ public class HeightMapDumperTest
 	//@Test
 	public void extract() throws IOException
 	{
-		File base = StoreLocation.LOCATION,
-			outDir = folder.newFolder();
+		File outDir = folder.newFolder();
 
-		try (CacheLibrary store = new CacheLibrary(base))
-		{
-			store.load();
+		CacheLibrary store = new CacheLibrary(StoreLocation.LOCATION, false, null);
 
-			HeightMapDumper dumper = new HeightMapDumper(store);
-			dumper.load(null);
+		HeightMapDumper dumper = new HeightMapDumper(store);
+		dumper.load(null);
 
-			BufferedImage image = dumper.drawHeightMap(0);
+		BufferedImage image = dumper.drawHeightMap(0);
 
-			File imageFile = new File(outDir, "heightmap-0.png");
+		File imageFile = new File(outDir, "heightmap-0.png");
 
-			ImageIO.write(image, "png", imageFile);
-			logger.info("Wrote image {}", imageFile);
-		}
+		ImageIO.write(image, "png", imageFile);
+		logger.info("Wrote image {}", imageFile);
+
+		store.close();
 	}
 }
