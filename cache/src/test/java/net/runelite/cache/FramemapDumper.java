@@ -34,7 +34,6 @@ import net.runelite.cache.definitions.FramemapDefinition;
 import net.runelite.cache.definitions.loaders.FramemapLoader;
 import com.displee.cache.index.archive.Archive;
 import com.displee.cache.index.Index;
-import net.runelite.cache.fs.Storage;
 import com.displee.cache.CacheLibrary;
 import org.junit.Ignore;
 import org.junit.Rule;
@@ -56,31 +55,27 @@ public class FramemapDumper
 	@Ignore
 	public void extract() throws IOException
 	{
-		File base = StoreLocation.LOCATION,
-			outDir = folder.newFolder();
+		File outDir = folder.newFolder();
 
 		int count = 0;
 
-		try (CacheLibrary store = new CacheLibrary(base))
+		CacheLibrary store = new CacheLibrary(StoreLocation.LOCATION, false, null);
+
+		Index index = store.index(IndexType.SKELETONS);
+
+		for (Archive archive : index.archives())
 		{
-			store.load();
+			byte[] contents = archive.file(0).getData();
 
-			Storage storage = store.getStorage();
-			Index index = store.index(IndexType.SKELETONS);
+			FramemapLoader loader = new FramemapLoader();
+			FramemapDefinition framemap = loader.load(0, contents);
 
-			for (Archive archive : index.getArchives())
-			{
-				byte[] archiveData = storage.loadArchive(archive);
-				byte[] contents = archive.decompress(archiveData);
-
-				FramemapLoader loader = new FramemapLoader();
-				FramemapDefinition framemap = loader.load(0, contents);
-
-				Files.asCharSink(new File(outDir, archive.getArchiveId() + ".json"), Charset.defaultCharset()).write(gson.toJson(framemap));
-				++count;
-			}
+			Files.asCharSink(new File(outDir, archive.getId() + ".json"), Charset.defaultCharset()).write(gson.toJson(framemap));
+			++count;
 		}
 
 		logger.info("Dumped {} framemaps to {}", count, outDir);
+
+		store.close();
 	}
 }

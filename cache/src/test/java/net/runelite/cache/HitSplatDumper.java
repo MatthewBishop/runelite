@@ -34,10 +34,8 @@ import lombok.extern.slf4j.Slf4j;
 import net.runelite.cache.definitions.HitSplatDefinition;
 import net.runelite.cache.definitions.loaders.HitSplatLoader;
 import com.displee.cache.index.archive.Archive;
-import net.runelite.cache.fs.ArchiveFiles;
 import com.displee.cache.index.archive.file.File;
 import com.displee.cache.index.Index;
-import net.runelite.cache.fs.Storage;
 import com.displee.cache.CacheLibrary;
 import org.junit.Ignore;
 import org.junit.Rule;
@@ -59,30 +57,25 @@ public class HitSplatDumper
 		java.io.File dumpDir = folder.newFolder();
 		int count = 0;
 
-		try (CacheLibrary store = new CacheLibrary(StoreLocation.LOCATION))
+		CacheLibrary store = new CacheLibrary(StoreLocation.LOCATION, false, null);
+
+		Index index = store.index(IndexType.CONFIGS);
+		Archive archive = index.archive(ConfigType.HITSPLAT.getId());
+
+		HitSplatLoader loader = new HitSplatLoader();
+
+		for (File file : archive.files())
 		{
-			store.load();
+			byte[] b = file.getData();
 
-			Storage storage = store.getStorage();
-			Index index = store.index(IndexType.CONFIGS);
-			Archive archive = index.archive(ConfigType.HITSPLAT.getId());
+			HitSplatDefinition def = loader.load(b);
 
-			HitSplatLoader loader = new HitSplatLoader();
-
-			byte[] archiveData = storage.loadArchive(archive);
-			ArchiveFiles files = archive.getFiles(archiveData);
-
-			for (File file : files.files())
-			{
-				byte[] b = file.getData();
-
-				HitSplatDefinition def = loader.load(b);
-
-				Files.asCharSink(new java.io.File(dumpDir, file.getId() + ".json"), Charset.defaultCharset()).write(gson.toJson(def));
-				++count;
-			}
+			Files.asCharSink(new java.io.File(dumpDir, file.getId() + ".json"), Charset.defaultCharset()).write(gson.toJson(def));
+			++count;
 		}
 
 		log.info("Dumped {} hitsplats to {}", count, dumpDir);
+
+		store.close();
 	}
 }

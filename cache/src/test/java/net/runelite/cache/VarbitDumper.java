@@ -33,10 +33,8 @@ import java.nio.charset.Charset;
 import net.runelite.cache.definitions.VarbitDefinition;
 import net.runelite.cache.definitions.loaders.VarbitLoader;
 import com.displee.cache.index.archive.Archive;
-import net.runelite.cache.fs.ArchiveFiles;
 import com.displee.cache.index.archive.file.File;
 import com.displee.cache.index.Index;
-import net.runelite.cache.fs.Storage;
 import com.displee.cache.CacheLibrary;
 import org.junit.Ignore;
 import org.junit.Rule;
@@ -58,32 +56,26 @@ public class VarbitDumper
 	@Ignore
 	public void extract() throws IOException
 	{
-		java.io.File base = StoreLocation.LOCATION,
-			outDir = folder.newFolder();
+		java.io.File outDir = folder.newFolder();
 
 		int count = 0;
 
-		try (CacheLibrary store = new CacheLibrary(base))
+		CacheLibrary store = new CacheLibrary(StoreLocation.LOCATION, false, null);
+
+		Index index = store.index(IndexType.CONFIGS);
+		Archive archive = index.archive(ConfigType.VARBIT.getId());
+
+		for (File file : archive.files())
 		{
-			store.load();
+			VarbitLoader loader = new VarbitLoader();
+			VarbitDefinition varbit = loader.load(file.getId(), file.getData());
 
-			Storage storage = store.getStorage();
-			Index index = store.index(IndexType.CONFIGS);
-			Archive archive = index.archive(ConfigType.VARBIT.getId());
-
-			byte[] archiveData = storage.loadArchive(archive);
-			ArchiveFiles files = archive.getFiles(archiveData);
-
-			for (File file : files.files())
-			{
-				VarbitLoader loader = new VarbitLoader();
-				VarbitDefinition varbit = loader.load(file.getId(), file.getData());
-
-				Files.asCharSink(new java.io.File(outDir, file.getId() + ".json"), Charset.defaultCharset()).write(gson.toJson(varbit));
-				++count;
-			}
+			Files.asCharSink(new java.io.File(outDir, file.getId() + ".json"), Charset.defaultCharset()).write(gson.toJson(varbit));
+			++count;
 		}
 
 		logger.info("Dumped {} varbits to {}", count, outDir);
+
+		store.close();
 	}
 }

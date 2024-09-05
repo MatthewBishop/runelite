@@ -33,10 +33,8 @@ import java.nio.charset.Charset;
 import net.runelite.cache.definitions.EnumDefinition;
 import net.runelite.cache.definitions.loaders.EnumLoader;
 import com.displee.cache.index.archive.Archive;
-import net.runelite.cache.fs.ArchiveFiles;
 import com.displee.cache.index.archive.file.File;
 import com.displee.cache.index.Index;
-import net.runelite.cache.fs.Storage;
 import com.displee.cache.CacheLibrary;
 import org.junit.Rule;
 import org.junit.Test;
@@ -59,33 +57,27 @@ public class EnumDumperTest
 		java.io.File dumpDir = folder.newFolder();
 		int count = 0;
 
-		try (CacheLibrary store = new CacheLibrary(StoreLocation.LOCATION))
+		CacheLibrary store = new CacheLibrary(StoreLocation.LOCATION, false, null);
+
+		Index index = store.index(IndexType.CONFIGS);
+		Archive archive = index.archive(ConfigType.ENUM.getId());
+
+		EnumLoader loader = new EnumLoader();
+
+		for (File file : archive.files())
 		{
-			store.load();
+			byte[] b = file.getData();
 
-			Storage storage = store.getStorage();
-			Index index = store.index(IndexType.CONFIGS);
-			Archive archive = index.archive(ConfigType.ENUM.getId());
+			EnumDefinition def = loader.load(file.getId(), b);
 
-			byte[] archiveData = storage.loadArchive(archive);
-			ArchiveFiles files = archive.getFiles(archiveData);
-
-			EnumLoader loader = new EnumLoader();
-
-			for (File file : files.files())
+			if (def != null)
 			{
-				byte[] b = file.getData();
-
-				EnumDefinition def = loader.load(file.getId(), b);
-
-				if (def != null)
-				{
-					Files.asCharSink(new java.io.File(dumpDir, file.getId() + ".json"), Charset.defaultCharset()).write(gson.toJson(def));
-					++count;
-				}
+				Files.asCharSink(new java.io.File(dumpDir, file.getId() + ".json"), Charset.defaultCharset()).write(gson.toJson(def));
+				++count;
 			}
 		}
-
 		logger.info("Dumped {} enums to {}", count, dumpDir);
+
+		store.close();
 	}
 }

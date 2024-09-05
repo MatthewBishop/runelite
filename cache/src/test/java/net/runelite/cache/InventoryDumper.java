@@ -33,10 +33,8 @@ import java.nio.charset.Charset;
 import net.runelite.cache.definitions.InventoryDefinition;
 import net.runelite.cache.definitions.loaders.InventoryLoader;
 import com.displee.cache.index.archive.Archive;
-import net.runelite.cache.fs.ArchiveFiles;
 import com.displee.cache.index.archive.file.File;
 import com.displee.cache.index.Index;
-import net.runelite.cache.fs.Storage;
 import com.displee.cache.CacheLibrary;
 import org.junit.Rule;
 import org.junit.Test;
@@ -56,32 +54,26 @@ public class InventoryDumper
 	@Test
 	public void extract() throws IOException
 	{
-		java.io.File base = StoreLocation.LOCATION,
-			outDir = folder.newFolder();
+		java.io.File outDir = folder.newFolder();
 
 		int count = 0;
 
-		try (CacheLibrary store = new CacheLibrary(base))
+		CacheLibrary store = new CacheLibrary(StoreLocation.LOCATION, false, null);
+
+		Index index = store.index(IndexType.CONFIGS);
+		Archive archive = index.archive(ConfigType.INV.getId());
+
+		for (File file : archive.files())
 		{
-			store.load();
+			InventoryLoader loader = new InventoryLoader();
+			InventoryDefinition inv = loader.load(file.getId(), file.getData());
 
-			Storage storage = store.getStorage();
-			Index index = store.index(IndexType.CONFIGS);
-			Archive archive = index.archive(ConfigType.INV.getId());
-
-			byte[] archiveData = storage.loadArchive(archive);
-			ArchiveFiles files = archive.getFiles(archiveData);
-
-			for (File file : files.files())
-			{
-				InventoryLoader loader = new InventoryLoader();
-				InventoryDefinition inv = loader.load(file.getId(), file.getData());
-
-				Files.asCharSink(new java.io.File(outDir, inv.id + ".json"), Charset.defaultCharset()).write(gson.toJson(inv));
-				++count;
-			}
+			Files.asCharSink(new java.io.File(outDir, inv.id + ".json"), Charset.defaultCharset()).write(gson.toJson(inv));
+			++count;
 		}
 
 		logger.info("Dumped {} inventories to {}", count, outDir);
+
+		store.close();
 	}
 }

@@ -39,7 +39,7 @@ public class StoreLocation
 
 	private static final int NUM_INDEXES = 16;
 
-	public static File LOCATION;
+	public static String LOCATION;
 	private static File TMP;
 
 	static
@@ -53,7 +53,7 @@ public class StoreLocation
 
 		try
 		{
-			LOCATION = setupCacheDir();
+			LOCATION = setupCacheDir().toString();
 		}
 		catch (IOException ex)
 		{

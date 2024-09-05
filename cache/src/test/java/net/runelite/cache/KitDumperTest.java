@@ -33,10 +33,8 @@ import java.nio.charset.Charset;
 import net.runelite.cache.definitions.KitDefinition;
 import net.runelite.cache.definitions.loaders.KitLoader;
 import com.displee.cache.index.archive.Archive;
-import net.runelite.cache.fs.ArchiveFiles;
 import com.displee.cache.index.archive.file.File;
 import com.displee.cache.index.Index;
-import net.runelite.cache.fs.Storage;
 import com.displee.cache.CacheLibrary;
 import org.junit.Rule;
 import org.junit.Test;
@@ -59,30 +57,25 @@ public class KitDumperTest
 		java.io.File dumpDir = folder.newFolder();
 		int count = 0;
 
-		try (CacheLibrary store = new CacheLibrary(StoreLocation.LOCATION))
+		CacheLibrary store = new CacheLibrary(StoreLocation.LOCATION, false, null);
+
+		Index index = store.index(IndexType.CONFIGS);
+		Archive archive = index.archive(ConfigType.IDENTKIT.getId());
+
+		KitLoader loader = new KitLoader();
+
+		for (File file : archive.files())
 		{
-			store.load();
+			byte[] b = file.getData();
 
-			Storage storage = store.getStorage();
-			Index index = store.index(IndexType.CONFIGS);
-			Archive archive = index.archive(ConfigType.IDENTKIT.getId());
+			KitDefinition def = loader.load(file.getId(), b);
 
-			KitLoader loader = new KitLoader();
-
-			byte[] archiveData = storage.loadArchive(archive);
-			ArchiveFiles files = archive.getFiles(archiveData);
-
-			for (File file : files.files())
-			{
-				byte[] b = file.getData();
-
-				KitDefinition def = loader.load(file.getId(), b);
-
-				Files.asCharSink(new java.io.File(dumpDir, file.getId() + ".json"), Charset.defaultCharset()).write(gson.toJson(def));
-				++count;
-			}
+			Files.asCharSink(new java.io.File(dumpDir, file.getId() + ".json"), Charset.defaultCharset()).write(gson.toJson(def));
+			++count;
 		}
 
 		logger.info("Dumped {} kits to {}", count, dumpDir);
+
+		store.close();
 	}
 }

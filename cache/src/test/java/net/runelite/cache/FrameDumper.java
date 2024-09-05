@@ -37,10 +37,8 @@ import net.runelite.cache.definitions.FramemapDefinition;
 import net.runelite.cache.definitions.loaders.FrameLoader;
 import net.runelite.cache.definitions.loaders.FramemapLoader;
 import com.displee.cache.index.archive.Archive;
-import net.runelite.cache.fs.ArchiveFiles;
 import com.displee.cache.index.archive.file.File;
 import com.displee.cache.index.Index;
-import net.runelite.cache.fs.Storage;
 import com.displee.cache.CacheLibrary;
 import org.junit.Ignore;
 import org.junit.Rule;
@@ -62,50 +60,43 @@ public class FrameDumper
 	@Ignore
 	public void extract() throws IOException
 	{
-		java.io.File base = StoreLocation.LOCATION,
-			outDir = folder.newFolder();
+		java.io.File outDir = folder.newFolder();
 
 		int count = 0;
 
-		try (CacheLibrary store = new CacheLibrary(base))
+		CacheLibrary store = new CacheLibrary(StoreLocation.LOCATION, false, null);
+
+		Index frameIndex = store.index(IndexType.ANIMATIONS);
+		Index framemapIndex = store.index(IndexType.SKELETONS);
+
+		for (Archive archive : frameIndex.archives())
 		{
-			store.load();
+			List<FrameDefinition> frames = new ArrayList<>();
 
-			Storage storage = store.getStorage();
-			Index frameIndex = store.index(IndexType.ANIMATIONS);
-			Index framemapIndex = store.index(IndexType.SKELETONS);
-
-			for (Archive archive : frameIndex.getArchives())
+			for (File archiveFile : archive.files())
 			{
-				List<FrameDefinition> frames = new ArrayList<>();
+				byte[] contents = archiveFile.getData();
 
-				byte[] archiveData = storage.loadArchive(archive);
+				int framemapArchiveId = (contents[0] & 0xff) << 8 | contents[1] & 0xff;
 
-				ArchiveFiles archiveFiles = archive.getFiles(archiveData);
-				for (File archiveFile : archiveFiles.files())
-				{
-					byte[] contents = archiveFile.getData();
+				Archive framemapArchive = framemapIndex.archive(framemapArchiveId);
+				byte[] framemapContents = framemapArchive.file(0).getData();
 
-					int framemapArchiveId = (contents[0] & 0xff) << 8 | contents[1] & 0xff;
+				FramemapLoader fmloader = new FramemapLoader();
+				FramemapDefinition framemap = fmloader.load(framemapArchive.getId(), framemapContents);
 
-					Archive framemapArchive = framemapIndex.archive(framemapArchiveId);
-					archiveData = storage.loadArchive(framemapArchive);
-					byte[] framemapContents = framemapArchive.decompress(archiveData);
+				FrameLoader frameLoader = new FrameLoader();
+				FrameDefinition frame = frameLoader.load(framemap, archiveFile.getId(), contents);
 
-					FramemapLoader fmloader = new FramemapLoader();
-					FramemapDefinition framemap = fmloader.load(framemapArchive.getArchiveId(), framemapContents);
-
-					FrameLoader frameLoader = new FrameLoader();
-					FrameDefinition frame = frameLoader.load(framemap, archiveFile.getId(), contents);
-
-					frames.add(frame);
-				}
-
-				Files.asCharSink(new java.io.File(outDir, archive.getArchiveId() + ".json"), Charset.defaultCharset()).write(gson.toJson(frames));
-				++count;
+				frames.add(frame);
 			}
+
+			Files.asCharSink(new java.io.File(outDir, archive.getId() + ".json"), Charset.defaultCharset()).write(gson.toJson(frames));
+			++count;
 		}
 
 		logger.info("Dumped {} frames to {}", count, outDir);
+
+		store.close();
 	}
 }
