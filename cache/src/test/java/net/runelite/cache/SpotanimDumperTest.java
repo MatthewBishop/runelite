@@ -34,10 +34,8 @@ import lombok.extern.slf4j.Slf4j;
 import net.runelite.cache.definitions.SpotAnimDefinition;
 import net.runelite.cache.definitions.loaders.SpotAnimLoader;
 import com.displee.cache.index.archive.Archive;
-import net.runelite.cache.fs.ArchiveFiles;
 import com.displee.cache.index.archive.file.File;
 import com.displee.cache.index.Index;
-import net.runelite.cache.fs.Storage;
 import com.displee.cache.CacheLibrary;
 import org.junit.Ignore;
 import org.junit.Rule;
@@ -59,33 +57,28 @@ public class SpotanimDumperTest
 		java.io.File dumpDir = folder.newFolder("spotanims");
 		int count = 0;
 
-		try (CacheLibrary store = new CacheLibrary(StoreLocation.LOCATION))
+		CacheLibrary store = new CacheLibrary(StoreLocation.LOCATION, false, null);
+
+		Index index = store.index(IndexType.CONFIGS);
+		Archive archive = index.archive(ConfigType.SPOTANIM.getId());
+
+		SpotAnimLoader loader = new SpotAnimLoader();
+
+		for (File file : archive.files())
 		{
-			store.load();
+			byte[] b = file.getData();
 
-			Storage storage = store.getStorage();
-			Index index = store.index(IndexType.CONFIGS);
-			Archive archive = index.archive(ConfigType.SPOTANIM.getId());
+			SpotAnimDefinition def = loader.load(file.getId(), b);
 
-			byte[] archiveData = storage.loadArchive(archive);
-			ArchiveFiles files = archive.getFiles(archiveData);
-
-			SpotAnimLoader loader = new SpotAnimLoader();
-
-			for (File file : files.files())
+			if (def != null)
 			{
-				byte[] b = file.getData();
-
-				SpotAnimDefinition def = loader.load(file.getId(), b);
-
-				if (def != null)
-				{
-					Files.asCharSink(new java.io.File(dumpDir, file.getId() + ".json"), Charset.defaultCharset()).write(gson.toJson(def));
-					++count;
-				}
+				Files.asCharSink(new java.io.File(dumpDir, file.getId() + ".json"), Charset.defaultCharset()).write(gson.toJson(def));
+				++count;
 			}
 		}
 
 		log.info("Dumped {} spotanims to {}", count, dumpDir);
+
+		store.close();
 	}
 }

@@ -33,10 +33,8 @@ import java.nio.charset.Charset;
 import net.runelite.cache.definitions.SequenceDefinition;
 import net.runelite.cache.definitions.loaders.SequenceLoader;
 import com.displee.cache.index.archive.Archive;
-import net.runelite.cache.fs.ArchiveFiles;
 import com.displee.cache.index.archive.file.File;
 import com.displee.cache.index.Index;
-import net.runelite.cache.fs.Storage;
 import com.displee.cache.CacheLibrary;
 import org.junit.Ignore;
 import org.junit.Rule;
@@ -58,33 +56,27 @@ public class SequenceDumper
 	@Ignore
 	public void extract() throws IOException
 	{
-		java.io.File base = StoreLocation.LOCATION,
-			outDir = folder.newFolder();
+		java.io.File outDir = folder.newFolder();
 
 		int count = 0;
 
-		try (CacheLibrary store = new CacheLibrary(base))
+		CacheLibrary store = new CacheLibrary(StoreLocation.LOCATION, false, null);
+
+		Index index = store.index(IndexType.CONFIGS);
+		Archive archive = index.archive(ConfigType.SEQUENCE.getId());
+
+		for (File file : archive.files())
 		{
-			store.load();
+			SequenceLoader loader = new SequenceLoader();
+			loader.configureForRevision(archive.getRevision());
+			SequenceDefinition seq = loader.load(file.getId(), file.getData());
 
-			Storage storage = store.getStorage();
-			Index index = store.index(IndexType.CONFIGS);
-			Archive archive = index.archive(ConfigType.SEQUENCE.getId());
-
-			byte[] archiveData = storage.loadArchive(archive);
-			ArchiveFiles files = archive.getFiles(archiveData);
-
-			for (File file : files.files())
-			{
-				SequenceLoader loader = new SequenceLoader();
-				loader.configureForRevision(archive.getRevision());
-				SequenceDefinition seq = loader.load(file.getId(), file.getData());
-
-				Files.asCharSink(new java.io.File(outDir, file.getId() + ".json"), Charset.defaultCharset()).write(gson.toJson(seq));
-				++count;
-			}
+			Files.asCharSink(new java.io.File(outDir, file.getId() + ".json"), Charset.defaultCharset()).write(gson.toJson(seq));
+			++count;
 		}
 
 		logger.info("Dumped {} sequences to {}", count, outDir);
+
+		store.close();
 	}
 }
