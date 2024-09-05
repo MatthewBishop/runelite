@@ -64,7 +64,7 @@ public class InterfaceManager
 			InterfaceDefinition[] ifaces = interfaces[archiveId];
 			if (ifaces == null)
 			{
-				ifaces = interfaces[archiveId] = new InterfaceDefinition[archive.last().getId()+1];
+				ifaces = interfaces[archiveId] = new InterfaceDefinition[archive.last().getId() + 1];
 			}
 
 			for (File file : archive.files())

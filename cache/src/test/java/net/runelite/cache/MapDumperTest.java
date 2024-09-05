@@ -92,7 +92,8 @@ public class MapDumperTest
 			if (keys != null)
 			{
 				data = index.archive("l" + x + "_" + y, keys, false).file(0).getData();
-				if(data == null) {
+				if (data == null)
+				{
 
 					logger.info("Unable to decompress and load land " + x + "," + y + " (bad keys?)");
 					continue;
@@ -133,7 +134,7 @@ public class MapDumperTest
 			if (keys != null)
 			{
 				data = index.archive("l" + x + "_" + y, keys, false).file(0).getData();
-				if(data == null)
+				if (data == null)
 					continue;
 				locDef = new LocationsLoader().load(x, y, data);
 			}

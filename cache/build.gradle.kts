@@ -132,7 +132,10 @@ tasks {
 
     withType<Checkstyle> {
         group = "verification"
-
+        exclude("**/rs2asmParser.java")
+        exclude("**/rs2asmLexer.java")
+        exclude("**/rs2asmBaseListener.java")
+        exclude("**/rs2asmListener.java")
         exclude("**/ScriptVarType.java")
     }
 

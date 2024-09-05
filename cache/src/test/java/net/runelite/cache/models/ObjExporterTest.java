@@ -51,8 +51,8 @@ public class ObjExporterTest
 		ModelDefinition model = loader.load(9638, Files.readAllBytes(new File("D:\\rs\\07\\cache\\models\\9638.model").toPath()));
 
 		ObjExporter exporter = new ObjExporter(tm, model);
-		try (PrintWriter objWriter = new PrintWriter(new FileWriter(new File("D:\\rs\\07\\temp\\9638.obj")));
-			 PrintWriter mtlWriter = new PrintWriter(new FileWriter(new File("D:\\rs\\07\\temp\\9638.mtl"))))
+		try (PrintWriter objWriter = new PrintWriter(new FileWriter("D:\\rs\\07\\temp\\9638.obj"));
+		PrintWriter mtlWriter = new PrintWriter(new FileWriter("D:\\rs\\07\\temp\\9638.mtl")))
 		{
 			exporter.export(objWriter, mtlWriter);
 		}

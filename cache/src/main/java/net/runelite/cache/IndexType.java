@@ -1,5 +1,5 @@
 /*
- * Copyright =(c) 2016-2017, Adam <Adam@sigterm.info>
+ * Copyright  = (c) 2016-2017, Adam <Adam@sigterm.info>
  * All rights reserved.
  *
  * Redistribution and use in source and binary forms, with or without
@@ -27,24 +27,24 @@ package net.runelite.cache;
 
 public class IndexType
 {
-	public static final int ANIMATIONS=(0);
-	public static final int SKELETONS=(1);
-	public static final int CONFIGS=(2);
-	public static final int INTERFACES=(3);
-	public static final int SOUNDEFFECTS=(4);
-	public static final int MAPS=(5);
-	public static final int MUSIC_TRACKS=(6);
-	public static final int MODELS=(7);
-	public static final int SPRITES=(8);
-	public static final int TEXTURES=(9);
-	public static final int BINARY=(10);
-	public static final int MUSIC_JINGLES=(11);
-	public static final int CLIENTSCRIPT=(12);
-	public static final int FONTS=(13);
-	public static final int MUSIC_SAMPLES=(14);
-	public static final int MUSIC_PATCHES=(15);
-	public static final int WORLDMAP_GEOGRAPHY=(18);
-	public static final int WORLDMAP=(19);
-	public static final int WORLDMAP_GROUND=(20);
-	public static final int DBTABLEINDEX=(21);
+	public static final int ANIMATIONS = 0;
+	public static final int SKELETONS = 1;
+	public static final int CONFIGS = 2;
+	public static final int INTERFACES = 3;
+	public static final int SOUNDEFFECTS = 4;
+	public static final int MAPS = 5;
+	public static final int MUSIC_TRACKS = 6;
+	public static final int MODELS = 7;
+	public static final int SPRITES = 8;
+	public static final int TEXTURES = 9;
+	public static final int BINARY = 10;
+	public static final int MUSIC_JINGLES = 11;
+	public static final int CLIENTSCRIPT = 12;
+	public static final int FONTS = 13;
+	public static final int MUSIC_SAMPLES = 14;
+	public static final int MUSIC_PATCHES = 15;
+	public static final int WORLDMAP_GEOGRAPHY = 18;
+	public static final int WORLDMAP = 19;
+	public static final int WORLDMAP_GROUND = 20;
+	public static final int DBTABLEINDEX = 21;
 }
