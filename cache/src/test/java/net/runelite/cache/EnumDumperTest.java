@@ -27,14 +27,14 @@ package net.runelite.cache;
 import com.google.common.io.Files;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
-import java.io.File;
+
 import java.io.IOException;
 import java.nio.charset.Charset;
 import net.runelite.cache.definitions.EnumDefinition;
 import net.runelite.cache.definitions.loaders.EnumLoader;
 import com.displee.cache.index.archive.Archive;
 import net.runelite.cache.fs.ArchiveFiles;
-import com.displee.cache.index.archive.file.FSFile;
+import com.displee.cache.index.archive.file.File;
 import com.displee.cache.index.Index;
 import net.runelite.cache.fs.Storage;
 import com.displee.cache.CacheLibrary;
@@ -56,7 +56,7 @@ public class EnumDumperTest
 	@Test
 	public void test() throws IOException
 	{
-		File dumpDir = folder.newFolder();
+		java.io.File dumpDir = folder.newFolder();
 		int count = 0;
 
 		try (CacheLibrary store = new CacheLibrary(StoreLocation.LOCATION))
@@ -72,7 +72,7 @@ public class EnumDumperTest
 
 			EnumLoader loader = new EnumLoader();
 
-			for (FSFile file : files.files())
+			for (File file : files.files())
 			{
 				byte[] b = file.getData();
 
@@ -80,7 +80,7 @@ public class EnumDumperTest
 
 				if (def != null)
 				{
-					Files.asCharSink(new File(dumpDir, file.getId() + ".json"), Charset.defaultCharset()).write(gson.toJson(def));
+					Files.asCharSink(new java.io.File(dumpDir, file.getId() + ".json"), Charset.defaultCharset()).write(gson.toJson(def));
 					++count;
 				}
 			}

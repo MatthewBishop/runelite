@@ -33,7 +33,7 @@ import net.runelite.cache.definitions.AreaDefinition;
 import net.runelite.cache.definitions.loaders.AreaLoader;
 import com.displee.cache.index.archive.Archive;
 import net.runelite.cache.fs.ArchiveFiles;
-import com.displee.cache.index.archive.file.FSFile;
+import com.displee.cache.index.archive.file.File;
 import com.displee.cache.index.Index;
 import net.runelite.cache.fs.Storage;
 import com.displee.cache.CacheLibrary;
@@ -57,7 +57,7 @@ public class AreaManager
 		byte[] archiveData = storage.loadArchive(archive);
 		ArchiveFiles files = archive.getFiles(archiveData);
 
-		for (FSFile file : files.files())
+		for (File file : files.files())
 		{
 			AreaLoader loader = new AreaLoader();
 			AreaDefinition area = loader.load(file.getData(), file.getId());

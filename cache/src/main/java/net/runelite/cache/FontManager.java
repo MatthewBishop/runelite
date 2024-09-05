@@ -27,7 +27,7 @@ package net.runelite.cache;
 import net.runelite.cache.definitions.FontDefinition;
 import net.runelite.cache.definitions.loaders.FontLoader;
 import com.displee.cache.index.archive.Archive;
-import com.displee.cache.index.archive.file.FSFile;
+import com.displee.cache.index.archive.file.File;
 import com.displee.cache.index.Index;
 import net.runelite.cache.fs.Storage;
 import com.displee.cache.CacheLibrary;
@@ -55,7 +55,7 @@ public class FontManager
 		for (Archive archive : index.getArchives())
 		{
 			byte[] data = storage.loadArchive(archive);
-			FSFile file = archive.getFiles(data).files().get(0);
+			File file = archive.getFiles(data).files().get(0);
 			FontDefinition fontDefinition = fontLoader.load(file.getData());
 
 			fonts.put(archive.getNameHash(), fontDefinition);

@@ -27,13 +27,13 @@ package com.displee.cache.index.archive.file;
 
 import java.util.Arrays;
 
-public class FSFile
+public class File
 {
 	private final int fileId;
 	private int nameHash;
 	private byte[] contents;
 
-	public FSFile(int fileId)
+	public File(int fileId)
 	{
 		this.fileId = fileId;
 	}
@@ -59,7 +59,7 @@ public class FSFile
 		{
 			return false;
 		}
-		final FSFile other = (FSFile) obj;
+		final File other = (File) obj;
 		if (this.fileId != other.fileId)
 		{
 			return false;

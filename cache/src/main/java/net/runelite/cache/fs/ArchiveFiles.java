@@ -24,7 +24,7 @@
  */
 package net.runelite.cache.fs;
 
-import com.displee.cache.index.archive.file.FSFile;
+import com.displee.cache.index.archive.file.File;
 import com.google.common.base.Preconditions;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -41,8 +41,8 @@ public class ArchiveFiles
 {
 	private static final Logger logger = LoggerFactory.getLogger(ArchiveFiles.class);
 
-	private final List<FSFile> files = new ArrayList<>();
-	private final Map<Integer, FSFile> fileMap = new HashMap<>();
+	private final List<File> files = new ArrayList<>();
+	private final Map<Integer, File> fileMap = new HashMap<>();
 
 	@Override
 	public int hashCode()
@@ -71,7 +71,7 @@ public class ArchiveFiles
 		return true;
 	}
 
-	public void addFile(FSFile file)
+	public void addFile(File file)
 	{
 		Preconditions.checkArgument(file.getId() != -1);
 
@@ -84,12 +84,12 @@ public class ArchiveFiles
 		fileMap.put(file.getId(), file);
 	}
 
-	public List<FSFile> files()
+	public List<File> files()
 	{
 		return Collections.unmodifiableList(files);
 	}
 
-	public FSFile findFile(int fileId)
+	public File findFile(int fileId)
 	{
 		return fileMap.get(fileId);
 	}
@@ -163,7 +163,7 @@ public class ArchiveFiles
 
 		for (int i = 0; i < filesCount; ++i)
 		{
-			FSFile f = this.files().get(i);
+			File f = this.files().get(i);
 			f.setContents(fileContents[i]);
 		}
 	}
@@ -176,12 +176,12 @@ public class ArchiveFiles
 
 		if (filesCount == 1)
 		{
-			FSFile file = this.files().get(0);
+			File file = this.files().get(0);
 			stream.writeBytes(file.getData());
 		}
 		else
 		{
-			for (FSFile file : this.files())
+			for (File file : this.files())
 			{
 				byte[] contents = file.getData();
 				stream.writeBytes(contents);
@@ -189,7 +189,7 @@ public class ArchiveFiles
 
 			int offset = 0;
 
-			for (FSFile file : this.files())
+			for (File file : this.files())
 			{
 				int chunkSize = file.getSize();
 

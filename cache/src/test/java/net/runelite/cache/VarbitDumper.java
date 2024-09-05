@@ -27,14 +27,14 @@ package net.runelite.cache;
 import com.google.common.io.Files;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
-import java.io.File;
+
 import java.io.IOException;
 import java.nio.charset.Charset;
 import net.runelite.cache.definitions.VarbitDefinition;
 import net.runelite.cache.definitions.loaders.VarbitLoader;
 import com.displee.cache.index.archive.Archive;
 import net.runelite.cache.fs.ArchiveFiles;
-import com.displee.cache.index.archive.file.FSFile;
+import com.displee.cache.index.archive.file.File;
 import com.displee.cache.index.Index;
 import net.runelite.cache.fs.Storage;
 import com.displee.cache.CacheLibrary;
@@ -58,7 +58,7 @@ public class VarbitDumper
 	@Ignore
 	public void extract() throws IOException
 	{
-		File base = StoreLocation.LOCATION,
+		java.io.File base = StoreLocation.LOCATION,
 			outDir = folder.newFolder();
 
 		int count = 0;
@@ -74,12 +74,12 @@ public class VarbitDumper
 			byte[] archiveData = storage.loadArchive(archive);
 			ArchiveFiles files = archive.getFiles(archiveData);
 
-			for (FSFile file : files.files())
+			for (File file : files.files())
 			{
 				VarbitLoader loader = new VarbitLoader();
 				VarbitDefinition varbit = loader.load(file.getId(), file.getData());
 
-				Files.asCharSink(new File(outDir, file.getId() + ".json"), Charset.defaultCharset()).write(gson.toJson(varbit));
+				Files.asCharSink(new java.io.File(outDir, file.getId() + ".json"), Charset.defaultCharset()).write(gson.toJson(varbit));
 				++count;
 			}
 		}

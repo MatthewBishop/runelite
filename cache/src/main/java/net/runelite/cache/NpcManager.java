@@ -24,7 +24,6 @@
  */
 package net.runelite.cache;
 
-import java.io.File;
 import java.io.IOException;
 import java.util.Collection;
 import java.util.Collections;
@@ -35,7 +34,7 @@ import net.runelite.cache.definitions.exporters.NpcExporter;
 import net.runelite.cache.definitions.loaders.NpcLoader;
 import com.displee.cache.index.archive.Archive;
 import net.runelite.cache.fs.ArchiveFiles;
-import com.displee.cache.index.archive.file.FSFile;
+import com.displee.cache.index.archive.file.File;
 import com.displee.cache.index.Index;
 import net.runelite.cache.fs.Storage;
 import com.displee.cache.CacheLibrary;
@@ -64,7 +63,7 @@ public class NpcManager
 		byte[] archiveData = storage.loadArchive(archive);
 		ArchiveFiles files = archive.getFiles(archiveData);
 
-		for (FSFile f : files.files())
+		for (File f : files.files())
 		{
 			NpcDefinition npc = loader.load(f.getId(), f.getData());
 			npcs.put(f.getId(), npc);
@@ -81,7 +80,7 @@ public class NpcManager
 		return npcs.get(npcId);
 	}
 
-	public void dump(File out) throws IOException
+	public void dump(java.io.File out) throws IOException
 	{
 		out.mkdirs();
 
@@ -89,12 +88,12 @@ public class NpcManager
 		{
 			NpcExporter exporter = new NpcExporter(def);
 
-			File targ = new File(out, def.id + ".json");
+			java.io.File targ = new java.io.File(out, def.id + ".json");
 			exporter.exportTo(targ);
 		}
 	}
 
-	public void java(File java) throws IOException
+	public void java(java.io.File java) throws IOException
 	{
 		java.mkdirs();
 		try (IDClass ids = IDClass.create(java, "NpcID");

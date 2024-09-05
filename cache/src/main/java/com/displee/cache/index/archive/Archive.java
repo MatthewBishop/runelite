@@ -29,7 +29,7 @@ import java.io.IOException;
 import com.displee.cache.index.Index;
 import net.runelite.cache.fs.ArchiveFiles;
 import net.runelite.cache.fs.Container;
-import com.displee.cache.index.archive.file.FSFile;
+import com.displee.cache.index.archive.file.File;
 import net.runelite.cache.index.FileData;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -153,7 +153,7 @@ public class Archive
 		ArchiveFiles files = new ArchiveFiles();
 		for (FileData fileEntry : fileData)
 		{
-			FSFile file = new FSFile(fileEntry.getId());
+			File file = new File(fileEntry.getId());
 			file.setNameHash(fileEntry.getNameHash());
 			files.addFile(file);
 		}

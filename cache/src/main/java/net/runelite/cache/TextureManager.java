@@ -32,7 +32,7 @@ import net.runelite.cache.definitions.loaders.TextureLoader;
 import net.runelite.cache.definitions.providers.TextureProvider;
 import com.displee.cache.index.archive.Archive;
 import net.runelite.cache.fs.ArchiveFiles;
-import com.displee.cache.index.archive.file.FSFile;
+import com.displee.cache.index.archive.file.File;
 import com.displee.cache.index.Index;
 import net.runelite.cache.fs.Storage;
 import com.displee.cache.CacheLibrary;
@@ -58,7 +58,7 @@ public class TextureManager implements TextureProvider
 
 		TextureLoader loader = new TextureLoader();
 
-		for (FSFile file : files.files())
+		for (File file : files.files())
 		{
 			TextureDefinition texture = loader.load(file.getId(), file.getData());
 			textures.add(texture);

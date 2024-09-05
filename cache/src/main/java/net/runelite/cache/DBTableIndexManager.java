@@ -33,7 +33,7 @@ import net.runelite.cache.definitions.DBTableIndex;
 import net.runelite.cache.definitions.loaders.DBTableIndexLoader;
 import com.displee.cache.index.archive.Archive;
 import net.runelite.cache.fs.ArchiveFiles;
-import com.displee.cache.index.archive.file.FSFile;
+import com.displee.cache.index.archive.file.File;
 import com.displee.cache.index.Index;
 import net.runelite.cache.fs.Storage;
 import com.displee.cache.CacheLibrary;
@@ -64,7 +64,7 @@ public class DBTableIndexManager
 			byte[] archiveData = storage.loadArchive(archive);
 			ArchiveFiles files = archive.getFiles(archiveData);
 
-			for (FSFile f : files.files())
+			for (File f : files.files())
 			{
 				// file 0 = master index, all others are fileId - 1 = columnId
 				DBTableIndex row = loader.load(archive.getArchiveId(), f.getId() - 1, f.getData());

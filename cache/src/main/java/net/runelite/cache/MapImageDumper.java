@@ -27,7 +27,6 @@ package net.runelite.cache;
 import java.awt.Color;
 import java.awt.Graphics2D;
 import java.awt.image.BufferedImage;
-import java.io.File;
 import java.io.FileInputStream;
 import java.io.IOException;
 import java.util.ArrayList;
@@ -52,7 +51,7 @@ import net.runelite.cache.definitions.loaders.SpriteLoader;
 import net.runelite.cache.definitions.loaders.UnderlayLoader;
 import com.displee.cache.index.archive.Archive;
 import net.runelite.cache.fs.ArchiveFiles;
-import com.displee.cache.index.archive.file.FSFile;
+import com.displee.cache.index.archive.file.File;
 import com.displee.cache.index.Index;
 import net.runelite.cache.fs.Storage;
 import com.displee.cache.CacheLibrary;
@@ -184,8 +183,8 @@ public class MapImageDumper
 			xteaKeyManager.loadKeys(fin);
 		}
 
-		File base = new File(cacheDirectory);
-		File outDir = new File(outputDirectory);
+		java.io.File base = new java.io.File(cacheDirectory);
+		java.io.File outDir = new java.io.File(outputDirectory);
 		outDir.mkdirs();
 
 		try (CacheLibrary store = new CacheLibrary(base))
@@ -199,7 +198,7 @@ public class MapImageDumper
 			{
 				BufferedImage image = dumper.drawMap(i);
 
-				File imageFile = new File(outDir, "img-" + i + ".png");
+				java.io.File imageFile = new java.io.File(outDir, "img-" + i + ".png");
 
 				ImageIO.write(image, "png", imageFile);
 				log.info("Wrote image {}", imageFile);
@@ -1785,7 +1784,7 @@ public class MapImageDumper
 		byte[] archiveData = storage.loadArchive(archive);
 		ArchiveFiles files = archive.getFiles(archiveData);
 
-		for (FSFile file : files.files())
+		for (File file : files.files())
 		{
 			UnderlayLoader loader = new UnderlayLoader();
 			UnderlayDefinition underlay = loader.load(file.getId(), file.getData());
@@ -1808,7 +1807,7 @@ public class MapImageDumper
 		byte[] archiveData = storage.loadArchive(archive);
 		ArchiveFiles files = archive.getFiles(archiveData);
 
-		for (FSFile file : files.files())
+		for (File file : files.files())
 		{
 			OverlayLoader loader = new OverlayLoader();
 			OverlayDefinition overlay = loader.load(file.getId(), file.getData());

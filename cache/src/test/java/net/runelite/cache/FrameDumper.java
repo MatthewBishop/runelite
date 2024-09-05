@@ -27,7 +27,7 @@ package net.runelite.cache;
 import com.google.common.io.Files;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
-import java.io.File;
+
 import java.io.IOException;
 import java.nio.charset.Charset;
 import java.util.ArrayList;
@@ -38,7 +38,7 @@ import net.runelite.cache.definitions.loaders.FrameLoader;
 import net.runelite.cache.definitions.loaders.FramemapLoader;
 import com.displee.cache.index.archive.Archive;
 import net.runelite.cache.fs.ArchiveFiles;
-import com.displee.cache.index.archive.file.FSFile;
+import com.displee.cache.index.archive.file.File;
 import com.displee.cache.index.Index;
 import net.runelite.cache.fs.Storage;
 import com.displee.cache.CacheLibrary;
@@ -62,7 +62,7 @@ public class FrameDumper
 	@Ignore
 	public void extract() throws IOException
 	{
-		File base = StoreLocation.LOCATION,
+		java.io.File base = StoreLocation.LOCATION,
 			outDir = folder.newFolder();
 
 		int count = 0;
@@ -82,7 +82,7 @@ public class FrameDumper
 				byte[] archiveData = storage.loadArchive(archive);
 
 				ArchiveFiles archiveFiles = archive.getFiles(archiveData);
-				for (FSFile archiveFile : archiveFiles.files())
+				for (File archiveFile : archiveFiles.files())
 				{
 					byte[] contents = archiveFile.getData();
 
@@ -101,7 +101,7 @@ public class FrameDumper
 					frames.add(frame);
 				}
 
-				Files.asCharSink(new File(outDir, archive.getArchiveId() + ".json"), Charset.defaultCharset()).write(gson.toJson(frames));
+				Files.asCharSink(new java.io.File(outDir, archive.getArchiveId() + ".json"), Charset.defaultCharset()).write(gson.toJson(frames));
 				++count;
 			}
 		}
