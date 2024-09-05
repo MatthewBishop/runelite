@@ -206,6 +206,10 @@ public class ObjectLoader
 			def.setRetextureToFind(retextureToFind);
 			def.setTextureToReplace(textureToReplace);
 		}
+		else if (opcode == 60)
+		{
+			is.readUnsignedShort(); //TODO this is old map icons
+		}
 		else if (opcode == 61)
 		{
 			def.setCategory(is.readUnsignedShort());
