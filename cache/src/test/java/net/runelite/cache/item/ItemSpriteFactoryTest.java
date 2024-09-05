@@ -75,7 +75,7 @@ public class ItemSpriteFactoryTest
 				public ModelDefinition provide(int modelId) throws IOException
 				{
 					Index models = store.index(IndexType.MODELS);
-					Archive archive = models.getArchive(modelId);
+					Archive archive = models.archive(modelId);
 
 					byte[] data = archive.decompress(store.getStorage().loadArchive(archive));
 					ModelDefinition inventoryModel = new ModelLoader().load(modelId, data);

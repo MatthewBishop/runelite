@@ -71,13 +71,13 @@ public class InterfaceManager
 				ifaces = interfaces[archiveId] = new InterfaceDefinition[archive.getFileData().length];
 			}
 
-			for (FSFile file : files.getFiles())
+			for (FSFile file : files.files())
 			{
-				int fileId = file.getFileId();
+				int fileId = file.getId();
 
 				int widgetId = (archiveId << 16) + fileId;
 
-				InterfaceDefinition iface = loader.load(widgetId, file.getContents());
+				InterfaceDefinition iface = loader.load(widgetId, file.getData());
 				ifaces[fileId] = iface;
 			}
 		}

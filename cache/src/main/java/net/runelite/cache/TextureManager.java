@@ -51,16 +51,16 @@ public class TextureManager implements TextureProvider
 	{
 		Storage storage = store.getStorage();
 		Index index = store.index(IndexType.TEXTURES);
-		Archive archive = index.getArchive(0);
+		Archive archive = index.archive(0);
 
 		byte[] archiveData = storage.loadArchive(archive);
 		ArchiveFiles files = archive.getFiles(archiveData);
 
 		TextureLoader loader = new TextureLoader();
 
-		for (FSFile file : files.getFiles())
+		for (FSFile file : files.files())
 		{
-			TextureDefinition texture = loader.load(file.getFileId(), file.getContents());
+			TextureDefinition texture = loader.load(file.getId(), file.getData());
 			textures.add(texture);
 		}
 	}

@@ -57,17 +57,17 @@ public class NpcManager
 
 		Storage storage = store.getStorage();
 		Index index = store.index(IndexType.CONFIGS);
-		Archive archive = index.getArchive(ConfigType.NPC.getId());
+		Archive archive = index.archive(ConfigType.NPC.getId());
 
 		loader.configureForRevision(archive.getRevision());
 
 		byte[] archiveData = storage.loadArchive(archive);
 		ArchiveFiles files = archive.getFiles(archiveData);
 
-		for (FSFile f : files.getFiles())
+		for (FSFile f : files.files())
 		{
-			NpcDefinition npc = loader.load(f.getFileId(), f.getContents());
-			npcs.put(f.getFileId(), npc);
+			NpcDefinition npc = loader.load(f.getId(), f.getData());
+			npcs.put(f.getId(), npc);
 		}
 	}
 

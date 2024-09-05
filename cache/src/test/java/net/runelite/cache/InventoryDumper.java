@@ -67,15 +67,15 @@ public class InventoryDumper
 
 			Storage storage = store.getStorage();
 			Index index = store.index(IndexType.CONFIGS);
-			Archive archive = index.getArchive(ConfigType.INV.getId());
+			Archive archive = index.archive(ConfigType.INV.getId());
 
 			byte[] archiveData = storage.loadArchive(archive);
 			ArchiveFiles files = archive.getFiles(archiveData);
 
-			for (FSFile file : files.getFiles())
+			for (FSFile file : files.files())
 			{
 				InventoryLoader loader = new InventoryLoader();
-				InventoryDefinition inv = loader.load(file.getFileId(), file.getContents());
+				InventoryDefinition inv = loader.load(file.getId(), file.getData());
 
 				Files.asCharSink(new File(outDir, inv.id + ".json"), Charset.defaultCharset()).write(gson.toJson(inv));
 				++count;

@@ -69,17 +69,17 @@ public class VarbitDumper
 
 			Storage storage = store.getStorage();
 			Index index = store.index(IndexType.CONFIGS);
-			Archive archive = index.getArchive(ConfigType.VARBIT.getId());
+			Archive archive = index.archive(ConfigType.VARBIT.getId());
 
 			byte[] archiveData = storage.loadArchive(archive);
 			ArchiveFiles files = archive.getFiles(archiveData);
 
-			for (FSFile file : files.getFiles())
+			for (FSFile file : files.files())
 			{
 				VarbitLoader loader = new VarbitLoader();
-				VarbitDefinition varbit = loader.load(file.getFileId(), file.getContents());
+				VarbitDefinition varbit = loader.load(file.getId(), file.getData());
 
-				Files.asCharSink(new File(outDir, file.getFileId() + ".json"), Charset.defaultCharset()).write(gson.toJson(varbit));
+				Files.asCharSink(new File(outDir, file.getId() + ".json"), Charset.defaultCharset()).write(gson.toJson(varbit));
 				++count;
 			}
 		}

@@ -53,14 +53,14 @@ public class InventoryManager
 
 		Storage storage = store.getStorage();
 		Index index = store.index(IndexType.CONFIGS);
-		Archive archive = index.getArchive(ConfigType.INV.getId());
+		Archive archive = index.archive(ConfigType.INV.getId());
 
 		byte[] archiveData = storage.loadArchive(archive);
 		ArchiveFiles files = archive.getFiles(archiveData);
 
-		for (FSFile file : files.getFiles())
+		for (FSFile file : files.files())
 		{
-			InventoryDefinition inv = loader.load(file.getFileId(), file.getContents());
+			InventoryDefinition inv = loader.load(file.getId(), file.getData());
 			inventories.add(inv);
 		}
 	}

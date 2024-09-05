@@ -82,13 +82,13 @@ public class FrameDumper
 				byte[] archiveData = storage.loadArchive(archive);
 
 				ArchiveFiles archiveFiles = archive.getFiles(archiveData);
-				for (FSFile archiveFile : archiveFiles.getFiles())
+				for (FSFile archiveFile : archiveFiles.files())
 				{
-					byte[] contents = archiveFile.getContents();
+					byte[] contents = archiveFile.getData();
 
 					int framemapArchiveId = (contents[0] & 0xff) << 8 | contents[1] & 0xff;
 
-					Archive framemapArchive = framemapIndex.getArchive(framemapArchiveId);
+					Archive framemapArchive = framemapIndex.archive(framemapArchiveId);
 					archiveData = storage.loadArchive(framemapArchive);
 					byte[] framemapContents = framemapArchive.decompress(archiveData);
 
@@ -96,7 +96,7 @@ public class FrameDumper
 					FramemapDefinition framemap = fmloader.load(framemapArchive.getArchiveId(), framemapContents);
 
 					FrameLoader frameLoader = new FrameLoader();
-					FrameDefinition frame = frameLoader.load(framemap, archiveFile.getFileId(), contents);
+					FrameDefinition frame = frameLoader.load(framemap, archiveFile.getId(), contents);
 
 					frames.add(frame);
 				}

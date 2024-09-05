@@ -65,22 +65,22 @@ public class SpotanimDumperTest
 
 			Storage storage = store.getStorage();
 			Index index = store.index(IndexType.CONFIGS);
-			Archive archive = index.getArchive(ConfigType.SPOTANIM.getId());
+			Archive archive = index.archive(ConfigType.SPOTANIM.getId());
 
 			byte[] archiveData = storage.loadArchive(archive);
 			ArchiveFiles files = archive.getFiles(archiveData);
 
 			SpotAnimLoader loader = new SpotAnimLoader();
 
-			for (FSFile file : files.getFiles())
+			for (FSFile file : files.files())
 			{
-				byte[] b = file.getContents();
+				byte[] b = file.getData();
 
-				SpotAnimDefinition def = loader.load(file.getFileId(), b);
+				SpotAnimDefinition def = loader.load(file.getId(), b);
 
 				if (def != null)
 				{
-					Files.asCharSink(new File(dumpDir, file.getFileId() + ".json"), Charset.defaultCharset()).write(gson.toJson(def));
+					Files.asCharSink(new File(dumpDir, file.getId() + ".json"), Charset.defaultCharset()).write(gson.toJson(def));
 					++count;
 				}
 			}

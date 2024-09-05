@@ -75,7 +75,7 @@ public class FSFile
 		return true;
 	}
 
-	public int getFileId()
+	public int getId()
 	{
 		return fileId;
 	}
@@ -90,7 +90,7 @@ public class FSFile
 		this.nameHash = nameHash;
 	}
 
-	public byte[] getContents()
+	public byte[] getData()
 	{
 		return contents;
 	}

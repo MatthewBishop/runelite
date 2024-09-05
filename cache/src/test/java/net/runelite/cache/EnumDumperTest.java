@@ -65,22 +65,22 @@ public class EnumDumperTest
 
 			Storage storage = store.getStorage();
 			Index index = store.index(IndexType.CONFIGS);
-			Archive archive = index.getArchive(ConfigType.ENUM.getId());
+			Archive archive = index.archive(ConfigType.ENUM.getId());
 
 			byte[] archiveData = storage.loadArchive(archive);
 			ArchiveFiles files = archive.getFiles(archiveData);
 
 			EnumLoader loader = new EnumLoader();
 
-			for (FSFile file : files.getFiles())
+			for (FSFile file : files.files())
 			{
-				byte[] b = file.getContents();
+				byte[] b = file.getData();
 
-				EnumDefinition def = loader.load(file.getFileId(), b);
+				EnumDefinition def = loader.load(file.getId(), b);
 
 				if (def != null)
 				{
-					Files.asCharSink(new File(dumpDir, file.getFileId() + ".json"), Charset.defaultCharset()).write(gson.toJson(def));
+					Files.asCharSink(new File(dumpDir, file.getId() + ".json"), Charset.defaultCharset()).write(gson.toJson(def));
 					++count;
 				}
 			}

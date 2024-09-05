@@ -74,12 +74,12 @@ public class WorldMapDumperTest
 			byte[] archiveData = storage.loadArchive(archive);
 			ArchiveFiles files = archive.getFiles(archiveData);
 
-			for (FSFile file : files.getFiles())
+			for (FSFile file : files.files())
 			{
 				WorldMapLoader loader = new WorldMapLoader();
-				WorldMapDefinition def = loader.load(file.getContents(), file.getFileId());
+				WorldMapDefinition def = loader.load(file.getData(), file.getId());
 
-				Files.asCharSink(new File(outDir, file.getFileId() + ".json"), Charset.defaultCharset()).write(gson.toJson(def));
+				Files.asCharSink(new File(outDir, file.getId() + ".json"), Charset.defaultCharset()).write(gson.toJson(def));
 				++count;
 			}
 		}

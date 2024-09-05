@@ -67,17 +67,17 @@ public class UnderlayDumper
 
 			Storage storage = store.getStorage();
 			Index index = store.index(IndexType.CONFIGS);
-			Archive archive = index.getArchive(ConfigType.UNDERLAY.getId());
+			Archive archive = index.archive(ConfigType.UNDERLAY.getId());
 
 			byte[] archiveData = storage.loadArchive(archive);
 			ArchiveFiles files = archive.getFiles(archiveData);
 
-			for (FSFile file : files.getFiles())
+			for (FSFile file : files.files())
 			{
 				UnderlayLoader loader = new UnderlayLoader();
-				UnderlayDefinition underlay = loader.load(file.getFileId(), file.getContents());
+				UnderlayDefinition underlay = loader.load(file.getId(), file.getData());
 
-				Files.asCharSink(new File(outDir, file.getFileId() + ".json"), Charset.defaultCharset()).write(gson.toJson(underlay));
+				Files.asCharSink(new File(outDir, file.getId() + ".json"), Charset.defaultCharset()).write(gson.toJson(underlay));
 				++count;
 			}
 		}

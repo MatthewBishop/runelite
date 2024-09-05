@@ -53,15 +53,15 @@ public class OverlayManager implements OverlayProvider
 	{
 		Storage storage = store.getStorage();
 		Index index = store.index(IndexType.CONFIGS);
-		Archive archive = index.getArchive(ConfigType.OVERLAY.getId());
+		Archive archive = index.archive(ConfigType.OVERLAY.getId());
 
 		byte[] archiveData = storage.loadArchive(archive);
 		ArchiveFiles files = archive.getFiles(archiveData);
 
-		for (FSFile file : files.getFiles())
+		for (FSFile file : files.files())
 		{
 			OverlayLoader loader = new OverlayLoader();
-			OverlayDefinition overlay = loader.load(file.getFileId(), file.getContents());
+			OverlayDefinition overlay = loader.load(file.getId(), file.getData());
 
 			overlays.put(overlay.getId(), overlay);
 		}

@@ -54,15 +54,15 @@ public class StructManager implements StructProvider
 
 		Storage storage = store.getStorage();
 		Index index = store.index(IndexType.CONFIGS);
-		Archive archive = index.getArchive(ConfigType.STRUCT.getId());
+		Archive archive = index.archive(ConfigType.STRUCT.getId());
 
 		byte[] archiveData = storage.loadArchive(archive);
 		ArchiveFiles files = archive.getFiles(archiveData);
 
-		for (FSFile f : files.getFiles())
+		for (FSFile f : files.files())
 		{
-			StructDefinition def = loader.load(f.getFileId(), f.getContents());
-			structs.put(f.getFileId(), def);
+			StructDefinition def = loader.load(f.getId(), f.getData());
+			structs.put(f.getId(), def);
 		}
 	}
 

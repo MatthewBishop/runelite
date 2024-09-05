@@ -54,7 +54,7 @@ public class DBRowManager
 
 		Storage storage = store.getStorage();
 		Index index = store.index(IndexType.CONFIGS);
-		Archive archive = index.getArchive(ConfigType.DBROW.getId());
+		Archive archive = index.archive(ConfigType.DBROW.getId());
 
 		// just in case the loader is being run on a cache that doesn't have them
 		if (archive == null)
@@ -65,10 +65,10 @@ public class DBRowManager
 		byte[] archiveData = storage.loadArchive(archive);
 		ArchiveFiles files = archive.getFiles(archiveData);
 
-		for (FSFile f : files.getFiles())
+		for (FSFile f : files.files())
 		{
-			DBRowDefinition row = loader.load(f.getFileId(), f.getContents());
-			rows.put(f.getFileId(), row);
+			DBRowDefinition row = loader.load(f.getId(), f.getData());
+			rows.put(f.getId(), row);
 		}
 	}
 

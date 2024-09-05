@@ -58,15 +58,15 @@ public class ItemManager implements ItemProvider
 
 		Storage storage = store.getStorage();
 		Index index = store.index(IndexType.CONFIGS);
-		Archive archive = index.getArchive(ConfigType.ITEM.getId());
+		Archive archive = index.archive(ConfigType.ITEM.getId());
 
 		byte[] archiveData = storage.loadArchive(archive);
 		ArchiveFiles files = archive.getFiles(archiveData);
 
-		for (FSFile f : files.getFiles())
+		for (FSFile f : files.files())
 		{
-			ItemDefinition def = loader.load(f.getFileId(), f.getContents());
-			items.put(f.getFileId(), def);
+			ItemDefinition def = loader.load(f.getId(), f.getData());
+			items.put(f.getId(), def);
 		}
 	}
 

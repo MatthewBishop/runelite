@@ -157,7 +157,7 @@ public class Index
 		return archive;
 	}
 
-	public Archive getArchive(int id)
+	public Archive archive(int id)
 	{
 		for (Archive a : archives)
 		{

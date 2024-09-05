@@ -54,7 +54,7 @@ public class DBTableManager
 
 		Storage storage = store.getStorage();
 		Index index = store.index(IndexType.CONFIGS);
-		Archive archive = index.getArchive(ConfigType.DBTABLE.getId());
+		Archive archive = index.archive(ConfigType.DBTABLE.getId());
 
 		// just in case the loader is being run on a cache that doesn't have them
 		if (archive == null)
@@ -65,10 +65,10 @@ public class DBTableManager
 		byte[] archiveData = storage.loadArchive(archive);
 		ArchiveFiles files = archive.getFiles(archiveData);
 
-		for (FSFile f : files.getFiles())
+		for (FSFile f : files.files())
 		{
-			DBTableDefinition table = loader.load(f.getFileId(), f.getContents());
-			tables.put(f.getFileId(), table);
+			DBTableDefinition table = loader.load(f.getId(), f.getData());
+			tables.put(f.getId(), table);
 		}
 	}
 

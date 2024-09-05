@@ -65,22 +65,22 @@ public class HealthBarDumper
 
 			Storage storage = store.getStorage();
 			Index index = store.index(IndexType.CONFIGS);
-			Archive archive = index.getArchive(ConfigType.HEALTHBAR.getId());
+			Archive archive = index.archive(ConfigType.HEALTHBAR.getId());
 
 			byte[] archiveData = storage.loadArchive(archive);
 			ArchiveFiles files = archive.getFiles(archiveData);
 
 			HealthBarLoader loader = new HealthBarLoader();
 
-			for (FSFile file : files.getFiles())
+			for (FSFile file : files.files())
 			{
-				byte[] b = file.getContents();
+				byte[] b = file.getData();
 
-				HealthBarDefinition def = loader.load(file.getFileId(), b);
+				HealthBarDefinition def = loader.load(file.getId(), b);
 
 				if (def != null)
 				{
-					Files.asCharSink(new File(dumpDir, file.getFileId() + ".json"), Charset.defaultCharset()).write(gson.toJson(def));
+					Files.asCharSink(new File(dumpDir, file.getId() + ".json"), Charset.defaultCharset()).write(gson.toJson(def));
 					++count;
 				}
 			}

@@ -55,8 +55,8 @@ public class FontManager
 		for (Archive archive : index.getArchives())
 		{
 			byte[] data = storage.loadArchive(archive);
-			FSFile file = archive.getFiles(data).getFiles().get(0);
-			FontDefinition fontDefinition = fontLoader.load(file.getContents());
+			FSFile file = archive.getFiles(data).files().get(0);
+			FontDefinition fontDefinition = fontLoader.load(file.getData());
 
 			fonts.put(archive.getNameHash(), fontDefinition);
 		}

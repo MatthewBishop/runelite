@@ -65,20 +65,20 @@ public class ParamDumper
 
 			Storage storage = store.getStorage();
 			Index index = store.index(IndexType.CONFIGS);
-			Archive archive = index.getArchive(ConfigType.PARAMS.getId());
+			Archive archive = index.archive(ConfigType.PARAMS.getId());
 
 			ParamLoader loader = new ParamLoader();
 
 			byte[] archiveData = storage.loadArchive(archive);
 			ArchiveFiles files = archive.getFiles(archiveData);
 
-			for (FSFile file : files.getFiles())
+			for (FSFile file : files.files())
 			{
-				byte[] b = file.getContents();
+				byte[] b = file.getData();
 
 				ParamDefinition def = loader.load(b);
 
-				Files.asCharSink(new File(dumpDir, file.getFileId() + ".json"), Charset.defaultCharset()).write(gson.toJson(def));
+				Files.asCharSink(new File(dumpDir, file.getId() + ".json"), Charset.defaultCharset()).write(gson.toJson(def));
 				++count;
 			}
 		}

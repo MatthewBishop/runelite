@@ -64,9 +64,9 @@ public class WorldMapManager
 		WorldMapCompositeLoader worldMapCompositeLoader = new WorldMapCompositeLoader();
 
 		ArchiveFiles compositeMapFiles = compositeMapArchive.getFiles(storage.loadArchive(compositeMapArchive));
-		for (FSFile compositeFile : compositeMapFiles.getFiles())
+		for (FSFile compositeFile : compositeMapFiles.files())
 		{
-			WorldMapCompositeDefinition composite = worldMapCompositeLoader.load(compositeFile.getContents());
+			WorldMapCompositeDefinition composite = worldMapCompositeLoader.load(compositeFile.getData());
 			worldMapCompositeDefinitions.add(composite);
 		}
 
@@ -78,12 +78,12 @@ public class WorldMapManager
 		// Intermap links. These are stored in a client script, so we have to parse it from there.
 		final int intermapLinkScriptId = 1705;
 		Index scriptIndex = store.index(IndexType.CLIENTSCRIPT);
-		Archive intermapLinkScript = scriptIndex.getArchive(intermapLinkScriptId);
+		Archive intermapLinkScript = scriptIndex.archive(intermapLinkScriptId);
 		byte[] data = storage.loadArchive(intermapLinkScript);
 		FSFile file = intermapLinkScript.getFiles(data).findFile(0);
 
 		ScriptLoader scriptLoader = new ScriptLoader();
-		ScriptDefinition scriptDefinition = scriptLoader.load(intermapLinkScriptId, file.getContents());
+		ScriptDefinition scriptDefinition = scriptLoader.load(intermapLinkScriptId, file.getData());
 
 		List<Position> linkEnds = new ArrayList<>();
 		for (int i = 1; i < scriptDefinition.getIntOperands().length; ++i)

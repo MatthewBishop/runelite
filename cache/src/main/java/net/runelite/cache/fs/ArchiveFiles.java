@@ -72,18 +72,18 @@ public class ArchiveFiles
 
 	public void addFile(FSFile file)
 	{
-		Preconditions.checkArgument(file.getFileId() != -1);
+		Preconditions.checkArgument(file.getId() != -1);
 
-		if (fileMap.containsKey(file.getFileId()))
+		if (fileMap.containsKey(file.getId()))
 		{
 			throw new IllegalStateException("duplicate file ids");
 		}
 
 		files.add(file);
-		fileMap.put(file.getFileId(), file);
+		fileMap.put(file.getId(), file);
 	}
 
-	public List<FSFile> getFiles()
+	public List<FSFile> files()
 	{
 		return Collections.unmodifiableList(files);
 	}
@@ -103,15 +103,15 @@ public class ArchiveFiles
 	{
 		logger.trace("Loading contents of archive ({} files)", files.size());
 
-		assert !this.getFiles().isEmpty();
+		assert !this.files().isEmpty();
 
-		if (this.getFiles().size() == 1)
+		if (this.files().size() == 1)
 		{
-			this.getFiles().get(0).setContents(data);
+			this.files().get(0).setContents(data);
 			return;
 		}
 
-		int filesCount = this.getFiles().size();
+		int filesCount = this.files().size();
 
 		InputStream stream = new InputStream(data);
 		stream.setOffset(stream.getLength() - 1);
@@ -162,7 +162,7 @@ public class ArchiveFiles
 
 		for (int i = 0; i < filesCount; ++i)
 		{
-			FSFile f = this.getFiles().get(i);
+			FSFile f = this.files().get(i);
 			f.setContents(fileContents[i]);
 		}
 	}
@@ -171,24 +171,24 @@ public class ArchiveFiles
 	{
 		OutputStream stream = new OutputStream();
 
-		int filesCount = this.getFiles().size();
+		int filesCount = this.files().size();
 
 		if (filesCount == 1)
 		{
-			FSFile file = this.getFiles().get(0);
-			stream.writeBytes(file.getContents());
+			FSFile file = this.files().get(0);
+			stream.writeBytes(file.getData());
 		}
 		else
 		{
-			for (FSFile file : this.getFiles())
+			for (FSFile file : this.files())
 			{
-				byte[] contents = file.getContents();
+				byte[] contents = file.getData();
 				stream.writeBytes(contents);
 			}
 
 			int offset = 0;
 
-			for (FSFile file : this.getFiles())
+			for (FSFile file : this.files())
 			{
 				int chunkSize = file.getSize();
 

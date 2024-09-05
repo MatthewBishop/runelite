@@ -69,18 +69,18 @@ public class SequenceDumper
 
 			Storage storage = store.getStorage();
 			Index index = store.index(IndexType.CONFIGS);
-			Archive archive = index.getArchive(ConfigType.SEQUENCE.getId());
+			Archive archive = index.archive(ConfigType.SEQUENCE.getId());
 
 			byte[] archiveData = storage.loadArchive(archive);
 			ArchiveFiles files = archive.getFiles(archiveData);
 
-			for (FSFile file : files.getFiles())
+			for (FSFile file : files.files())
 			{
 				SequenceLoader loader = new SequenceLoader();
 				loader.configureForRevision(archive.getRevision());
-				SequenceDefinition seq = loader.load(file.getFileId(), file.getContents());
+				SequenceDefinition seq = loader.load(file.getId(), file.getData());
 
-				Files.asCharSink(new File(outDir, file.getFileId() + ".json"), Charset.defaultCharset()).write(gson.toJson(seq));
+				Files.asCharSink(new File(outDir, file.getId() + ".json"), Charset.defaultCharset()).write(gson.toJson(seq));
 				++count;
 			}
 		}

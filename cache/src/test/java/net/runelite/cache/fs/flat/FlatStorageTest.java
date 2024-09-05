@@ -84,8 +84,8 @@ public class FlatStorageTest
 		{
 			store.load();
 			Index index = store.index(0);
-			Archive archive2_1 = index.getArchive(0);
-			Archive archive2_2 = index.getArchive(1);
+			Archive archive2_1 = index.archive(0);
+			Archive archive2_2 = index.archive(1);
 
 			byte[] comprsesedData = storage.loadArchive(archive2_1);
 			byte[] data = archive2_1.decompress(comprsesedData);

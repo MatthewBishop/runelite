@@ -52,15 +52,15 @@ public class AreaManager
 	{
 		Storage storage = store.getStorage();
 		Index index = store.index(IndexType.CONFIGS);
-		Archive archive = index.getArchive(ConfigType.AREA.getId());
+		Archive archive = index.archive(ConfigType.AREA.getId());
 
 		byte[] archiveData = storage.loadArchive(archive);
 		ArchiveFiles files = archive.getFiles(archiveData);
 
-		for (FSFile file : files.getFiles())
+		for (FSFile file : files.files())
 		{
 			AreaLoader loader = new AreaLoader();
-			AreaDefinition area = loader.load(file.getContents(), file.getFileId());
+			AreaDefinition area = loader.load(file.getData(), file.getId());
 			areas.put(area.id, area);
 		}
 	}

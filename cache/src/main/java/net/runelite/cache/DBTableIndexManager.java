@@ -64,11 +64,11 @@ public class DBTableIndexManager
 			byte[] archiveData = storage.loadArchive(archive);
 			ArchiveFiles files = archive.getFiles(archiveData);
 
-			for (FSFile f : files.getFiles())
+			for (FSFile f : files.files())
 			{
 				// file 0 = master index, all others are fileId - 1 = columnId
-				DBTableIndex row = loader.load(archive.getArchiveId(), f.getFileId() - 1, f.getContents());
-				indexes.put(archive.getArchiveId() << 16 | f.getFileId(), row);
+				DBTableIndex row = loader.load(archive.getArchiveId(), f.getId() - 1, f.getData());
+				indexes.put(archive.getArchiveId() << 16 | f.getId(), row);
 			}
 		}
 	}

@@ -57,17 +57,17 @@ public class ObjectManager
 
 		Storage storage = store.getStorage();
 		Index index = store.index(IndexType.CONFIGS);
-		Archive archive = index.getArchive(ConfigType.OBJECT.getId());
+		Archive archive = index.archive(ConfigType.OBJECT.getId());
 
 		loader.configureForRevision(archive.getRevision());
 
 		byte[] archiveData = storage.loadArchive(archive);
 		ArchiveFiles files = archive.getFiles(archiveData);
 
-		for (FSFile f : files.getFiles())
+		for (FSFile f : files.files())
 		{
-			ObjectDefinition def = loader.load(f.getFileId(), f.getContents());
-			objects.put(f.getFileId(), def);
+			ObjectDefinition def = loader.load(f.getId(), f.getData());
+			objects.put(f.getId(), def);
 		}
 	}
 
